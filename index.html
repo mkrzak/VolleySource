@@ -125,6 +125,10 @@
       <span class="htitle">FIVB Rules 25-28</span>
       <span class="hdesc">The rules of the game (court, scoring, rotation, service and screening, attack, block, substitutions, Libero, conduct), faults, refereeing and the official hand signals (FIVB rules 2025&ndash;2028), with the 2026&ndash;27 Volleyball England rule changes marked NEW.</span>
     </button>
+    <button class="hcard g-fivb" type="button" data-key="refguide" aria-pressed="false">
+      <span class="htitle">FIVB Referee Guidelines</span>
+      <span class="hdesc">How referees interpret and apply the rules (FIVB Refereeing Guidelines &amp; Instructions), with what has changed under the 2025&ndash;28 rules and the 2026&ndash;27 Volleyball England changes.</span>
+    </button>
     <button class="hcard g-nvl" type="button" data-key="nvlreg" aria-pressed="false">
       <span class="htitle">NVL Rules 26-27</span>
       <span class="hdesc">Volleyball England NVL regulations 2026&ndash;27 in plain words, plus NVL Referee Rules with the 2026&ndash;27 changes marked NEW.</span>
@@ -6954,7 +6958,528 @@ if("ResizeObserver" in window)new ResizeObserver(s).observe(document.documentEle
 %%VBLT%%/body>
 %%VBLT%%/html>
 </script>
-<script type="text/plain" id="src-vbrules">%%VBLT%%!DOCTYPE html>
+<script type="text/plain" id="src-refguide">%%VBLT%%!DOCTYPE html>
+%%VBLT%%html lang="en">
+%%VBLT%%head>
+%%VBLT%%meta charset="utf-8">
+%%VBLT%%meta name="viewport" content="width=device-width, initial-scale=1">
+%%VBLT%%meta name="color-scheme" content="light">
+%%VBLT%%title>FIVB Referee Guidelines%%VBLT%%/title>
+%%VBLT%%link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+%%VBLT%%style>
+  :root{--ink:#16283C;--soft:#4A6076;--line:#DCE3EB;--paper:#F7F9FC;--blue:#24507E;--accent:#F0A500;
+    --c1:#1E6EDB;--c2:#F08A28;--c3:#1EA36A;--c4:#D63A3B;--c5:#7B4FD8;--c6:#0E9AA7;--c7:#C2185B}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Barlow","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.5}
+  header{background:linear-gradient(100deg,#16283C 0%,#24507E 100%);color:#fff;border-bottom:6px solid var(--accent)}
+  .hin{max-width:1080px;margin:0 auto;padding:26px 20px 22px}
+  h1{font-family:"Barlow Condensed",Arial,sans-serif;font-size:clamp(28px,5vw,42px);margin:0;text-transform:uppercase;line-height:1}
+  h1 em{display:block;font-style:normal;font-weight:500;font-size:.42em;color:#A9C4E0;letter-spacing:.04em;margin-top:8px;text-transform:none}
+  h1 em b{color:var(--accent);font-weight:500}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+  .intro{margin:22px 0 0;font-size:16px;color:var(--soft);max-width:780px}
+  .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .jump a{font-size:13.5px;font-weight:600;text-decoration:none;color:#fff;background:var(--c);border-radius:99px;padding:4px 12px}
+  h2.part{font-family:"Barlow Condensed",Arial,sans-serif;font-size:28px;text-transform:uppercase;margin:34px 0 0;color:var(--blue);letter-spacing:.02em}
+  h2.part small{display:block;font-family:"Barlow",Arial,sans-serif;font-size:14px;text-transform:none;letter-spacing:0;color:var(--soft);font-weight:500}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:16px;margin-top:14px}
+  .card{background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:10px;padding:16px 18px 14px}
+  .card.wide{grid-column:1/-1}
+  .ch{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .ic{width:38px;height:38px;flex:none;border-radius:10px;background:var(--c);display:flex;align-items:center;justify-content:center;color:#fff;
+    font-family:"Barlow Condensed",Arial,sans-serif;font-weight:700;font-size:17px}
+  h3{font-family:"Barlow Condensed",Arial,sans-serif;font-size:23px;margin:0;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+  h3 small{display:block;font-family:"Barlow",Arial,sans-serif;font-size:12.5px;text-transform:none;letter-spacing:0;color:var(--soft);font-weight:500;margin-top:2px}
+  .card ul{margin:0;padding:0;list-style:none}
+  .card li{position:relative;padding-left:20px;margin-bottom:7px}
+  .card li::before{content:"";position:absolute;left:3px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--c)}
+  .card li.ok::before{background:var(--c3)}
+  .card p{margin:0 0 8px}
+  .r{font-size:12px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);border-radius:4px;padding:0 5px;margin-right:4px;white-space:nowrap}
+  .note{background:color-mix(in srgb,var(--c) 9%,#fff);border-left:4px solid var(--c);border-radius:6px;padding:8px 12px;margin-top:10px;font-size:14px}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}
+  .box{border-radius:8px;padding:10px 12px;background:color-mix(in srgb,var(--c) 8%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff)}
+  .box h4{font-family:"Barlow Condensed",Arial,sans-serif;font-size:17px;text-transform:uppercase;margin:0 0 4px;color:var(--c)}
+  .box.okb{--c:var(--c3)} .box.bad{--c:var(--c4)}
+  .box p,.box li{font-size:14px}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:"Barlow Condensed",Arial,sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);font-weight:600}
+  .card-y,.card-r{display:inline-block;width:13px;height:18px;border-radius:2px;vertical-align:-3px;margin-right:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+  .card-y{background:#F7C200}.card-r{background:#D7262E}
+
+  .refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+  .ref{border-radius:10px;padding:12px 14px;color:#fff}
+  .ref h4{font-family:"Barlow Condensed",Arial,sans-serif;font-size:20px;text-transform:uppercase;margin:0 0 6px}
+  .ref ul{margin:0;padding-left:18px;font-size:14px}
+  .ref li{margin-bottom:4px}
+  .sig{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:10px}
+  @media (max-width:520px){.sig{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .sg{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;padding:8px 10px 10px;background:#fff;display:flex;flex-direction:column;gap:8px}
+  .sgimg{height:130px;display:flex;align-items:center;justify-content:center}
+  .sgimg img{max-width:100%;max-height:130px;display:block}
+  .sgtx{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:start}
+  .sg b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:var(--c);color:#fff;font-family:"Barlow Condensed",Arial,sans-serif;font-size:17px}
+  .sg strong{display:block;font-size:13.5px;line-height:1.2}
+  .sg span{font-size:12.5px;color:var(--soft);line-height:1.3;display:block;margin-top:2px}
+
+  .dg{margin:12px 0 2px;text-align:center}
+  .dg img{width:100%;height:auto;display:block;margin:0 auto;border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px}
+  .dg figcaption{font-size:12.5px;color:var(--soft);margin-top:5px}
+  .dgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;align-items:end;margin-top:10px}
+  .new{display:inline-block;font-family:"Barlow Condensed",Arial,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.05em;color:#fff;background:linear-gradient(90deg,#E5007E,#FF5A1F);border-radius:5px;padding:1px 7px;margin-right:6px;vertical-align:1px;white-space:nowrap;box-shadow:0 1px 3px rgba(229,0,126,.35)}
+  h3 .new{font-size:13px;vertical-align:4px;margin-left:6px}
+  .nb{background:#FFF0F7;border:1px solid #F7B6D6;border-left:5px solid #E5007E;border-radius:8px;padding:9px 12px;margin-top:10px;font-size:14px}
+  .nb ul{margin-top:4px} .nb li::before{background:#E5007E}
+  .nb .nh{display:block;font-weight:700;color:#B0005F;margin-bottom:3px}
+  .card.hasnew{box-shadow:0 0 0 2px #F7B6D6}
+  .jump a.jn{background:linear-gradient(90deg,#E5007E,#FF5A1F)}
+  table.lib td:last-child{font-weight:600}
+  footer{margin-top:26px;font-size:13.5px;color:var(--soft)}
+  @media print{body{background:#fff}.card,.q{break-inside:avoid}}
+  .upd{display:inline-block;font-family:"Barlow Condensed",Arial,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.05em;color:#fff;background:linear-gradient(90deg,#1E6EDB,#7B4FD8);border-radius:5px;padding:1px 7px;margin-right:6px;vertical-align:1px;white-space:nowrap;box-shadow:0 1px 3px rgba(30,110,219,.35)}
+  .cb{background:#EEF3FF;border:1px solid #BCD0F7;border-left:5px solid #1E6EDB;border-radius:8px;padding:9px 12px;margin-top:10px;font-size:14px}
+  .cb .ch2{display:block;font-weight:700;color:#1B4FA3;margin-bottom:3px}
+  .cb.nbx{background:#FFF0F7;border-color:#F7B6D6;border-left-color:#E5007E}
+  .cb.nbx .ch2{color:#B0005F}
+  .cb.bad2{background:color-mix(in srgb,var(--c4) 8%,#fff);border-color:color-mix(in srgb,var(--c4) 30%,#fff);border-left-color:var(--c4)}
+  .cb.bad2 .ch2{color:var(--c4)}
+  table.chg td{font-size:13.5px}
+  table.chg td:first-child{font-size:14px}
+  table.chg td .upd,table.chg td .new{display:inline-block;margin-bottom:3px}
+  @media (max-width:640px){table.chg thead{display:none}table.chg tr{display:block;border-bottom:2px solid var(--line);padding:6px 0}table.chg td{display:block;border:0;padding:3px 4px}table.chg td:nth-child(2)::before{content:"2024: ";font-weight:700;color:var(--soft)}table.chg td:nth-child(3)::before{content:"Now: ";font-weight:700;color:var(--soft)}}
+  footer a{color:inherit}
+%%VBLT%%/style>
+%%VBLT%%/head>
+%%VBLT%%body>
+%%VBLT%%header>%%VBLT%%div class="hin">
+  %%VBLT%%h1>FIVB Referee Guidelines%%VBLT%%em>Compiled by %%VBLT%%b>Monika Krzak%%VBLT%%/b> · Cambridge Volleyball Club%%VBLT%%/em>%%VBLT%%/h1>
+%%VBLT%%/div>%%VBLT%%/header>
+%%VBLT%%div class="wrap">
+  %%VBLT%%p class="intro">How referees should %%VBLT%%b>interpret and apply%%VBLT%%/b> the rules, from the FIVB %%VBLT%%b>Refereeing Guidelines &amp; Instructions, 2024 edition%%VBLT%%/b> (written for the 2022&ndash;24 rules), checked against the %%VBLT%%b>FIVB Official Volleyball Rules 2025&ndash;2028%%VBLT%%/b> and the Volleyball England %%VBLT%%b>2026&ndash;27%%VBLT%%/b> pre-season briefing. Guidance that has been overtaken is marked %%VBLT%%span class="upd">CHANGED 2025%%VBLT%%/span> (new FIVB rules) or %%VBLT%%span class="new">NEW 26-27%%VBLT%%/span> (Volleyball England changes). The FIVB has since issued a 2025 edition of the guidelines that includes the 2025 changes.%%VBLT%%/p>
+  %%VBLT%%div class="jump">
+    %%VBLT%%a href="#changes" class="jn">What has changed%%VBLT%%/a>
+    %%VBLT%%a href="#spirit" style="--c:var(--c1)">Smooth refereeing%%VBLT%%/a>
+    %%VBLT%%a href="#play" style="--c:var(--c2)">Playing actions%%VBLT%%/a>
+    %%VBLT%%a href="#inter" style="--c:var(--c5)">Interruptions &amp; Libero%%VBLT%%/a>
+    %%VBLT%%a href="#conduct" style="--c:var(--c7)">Conduct &amp; sanctions%%VBLT%%/a>
+    %%VBLT%%a href="#team" style="--c:var(--c6)">The referee team%%VBLT%%/a>
+    %%VBLT%%a href="#match" style="--c:var(--c3)">Before, during &amp; after%%VBLT%%/a>
+  %%VBLT%%/div>
+
+  %%VBLT%%h2 class="part" id="changes">What has changed since the 2024 guidelines%%VBLT%%small>2024 guidance checked against the FIVB 2025&ndash;2028 rules and the Volleyball England 2026&ndash;27 briefing%%VBLT%%/small>%%VBLT%%/h2>
+  %%VBLT%%div class="grid">
+    %%VBLT%%section class="card wide" style="--c:#24507E">
+      %%VBLT%%table class="chg">
+        %%VBLT%%thead>%%VBLT%%tr>%%VBLT%%th style="width:24%">Topic%%VBLT%%/th>%%VBLT%%th style="width:36%">2024 guidelines said%%VBLT%%/th>%%VBLT%%th>Now%%VBLT%%/th>%%VBLT%%/tr>%%VBLT%%/thead>
+        %%VBLT%%tbody>
+          %%VBLT%%tr>%%VBLT%%td>%%VBLT%%b>Positional faults%%VBLT%%/b> %%VBLT%%span class="r">7.4%%VBLT%%/span>%%VBLT%%/td>%%VBLT%%td>%%VBLT%%b>Both%%VBLT%%/b> teams must be in rotational order at the service hit (except the server); the 2nd referee checks both.%%VBLT%%/td>%%VBLT%%td>%%VBLT%%span class="upd">CHANGED 2025%%VBLT%%/span>Only the %%VBLT%%b>receiving%%VBLT%%/b> team can commit a positional fault; the serving team may stand anywhere in its court. %%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>Receivers must be in order at the whistle but may move once the server&rsquo;s motion starts; still judged at the hit.%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>%%VBLT%%b>Playing the ball back from the opponent&rsquo;s free zone%%VBLT%%/b> %%VBLT%%span class="r">10.1.2%%VBLT%%/span>%%VBLT%%/td>%%VBLT%%td>Any ball that crossed outside the antennae into the opponent&rsquo;s free zone could be played back.%%VBLT%%/td>%%VBLT%%td>%%VBLT%%span class="upd">CHANGED 2025%%VBLT%%/span>Only a ball from the team&rsquo;s %%VBLT%%b>first hit%%VBLT%%/b>. A %%VBLT%%b>2nd or 3rd hit%%VBLT%%/b> that crosses outside the crossing space towards the opponent&rsquo;s free zone is whistled %%VBLT%%b>&ldquo;out&rdquo; at once%%VBLT%%/b>. A ball played back that doesn&rsquo;t return outside the antennae on the same side is &ldquo;out&rdquo;.%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>%%VBLT%%b>Who judges the ball over or outside the antenna%%VBLT%%/b> %%VBLT%%span class="r">23.3.2.3 / 24.3.2.8 / 29.2.1.3%%VBLT%%/span>%%VBLT%%/td>%%VBLT%%td>The served ball and the team&rsquo;s 3rd hit.%%VBLT%%/td>%%VBLT%%td>%%VBLT%%span class="upd">CHANGED 2025%%VBLT%%/span>Also the team&rsquo;s %%VBLT%%b>2nd hit%%VBLT%%/b> (1st referee, 2nd referee and line judges).%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>%%VBLT%%b>Simultaneous contact over the net%%VBLT%%/b> %%VBLT%%span class="r">9.1.2.3%%VBLT%%/span>%%VBLT%%/td>%%VBLT%%td>An extended contact between opponents over the net: play continues.%%VBLT%%/td>%%VBLT%%td>%%VBLT%%span class="upd">CHANGED 2025%%VBLT%%/span>Play continues %%VBLT%%b>even if the contact finishes over the opponent&rsquo;s court%%VBLT%%/b>.%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>%%VBLT%%b>Hand beyond the net after an attack%%VBLT%%/b> %%VBLT%%span class="r">11.1.2%%VBLT%%/span>%%VBLT%%/td>%%VBLT%%td>An attack started on your side and finished just beyond the net is not a fault.%%VBLT%%/td>%%VBLT%%td>%%VBLT%%span class="upd">CHANGED 2025%%VBLT%%/span>Same guidance; the rule now says the hand may pass beyond the net %%VBLT%%b>after%%VBLT%%/b> the attack hit, provided contact was in your own space.%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>%%VBLT%%b>Second contact (setting)%%VBLT%%/b> %%VBLT%%span class="r">9.2.3%%VBLT%%/span>%%VBLT%%/td>%%VBLT%%td>Only the team&rsquo;s first contact may have consecutive contacts; be lenient with a setter forced to run or jump.%%VBLT%%/td>%%VBLT%%td>%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>On the %%VBLT%%b>2nd contact%%VBLT%%/b>, consecutive contacts in one %%VBLT%%b>overhand finger%%VBLT%%/b> action are not a fault, if the ball stays on your side. A double contact on the attack is still a fault.%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>%%VBLT%%b>Tips and catches%%VBLT%%/b> %%VBLT%%span class="r">9.2.2%%VBLT%%/span>%%VBLT%%/td>%%VBLT%%td>Watch tips closely; a ball accompanied, thrown or redirected more than once is a fault.%%VBLT%%/td>%%VBLT%%td>%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>Apply %%VBLT%%b>&ldquo;push &ndash; catch &ndash; throw&rdquo;%%VBLT%%/b> strictly: one hand, short contact, straight line. Only contacts that lengthen the time on the ball are faults.%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>%%VBLT%%b>Substitutions%%VBLT%%/b> %%VBLT%%span class="r">15.1%%VBLT%%/span>%%VBLT%%/td>%%VBLT%%td>Six per set; the scorer reports the %%VBLT%%b>5th and 6th%%VBLT%%/b>; a %%VBLT%%b>7th%%VBLT%%/b> is an improper request.%%VBLT%%/td>%%VBLT%%td>%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>%%VBLT%%b>Eight%%VBLT%%/b> per set in Volleyball England competitions: the %%VBLT%%b>7th and 8th%%VBLT%%/b> are reported, and a %%VBLT%%b>9th%%VBLT%%/b> is the improper request.%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>%%VBLT%%b>Liberos%%VBLT%%/b> %%VBLT%%span class="r">19.1%%VBLT%%/span>%%VBLT%%/td>%%VBLT%%td>More than 12 players on the scoresheet: %%VBLT%%b>two%%VBLT%%/b> Liberos mandatory.%%VBLT%%/td>%%VBLT%%td>%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>NVL: with 12&ndash;14 players, %%VBLT%%b>at least one%%VBLT%%/b> Libero (two allowed).%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>%%VBLT%%b>Warm-up and protocol%%VBLT%%/b> %%VBLT%%span class="r">7.2%%VBLT%%/span>%%VBLT%%/td>%%VBLT%%td>10 minutes at the net; teams serve at the same time; presentation before the start.%%VBLT%%/td>%%VBLT%%td>%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>NVL: %%VBLT%%b>12 minutes%%VBLT%%/b> at the net; each team serves alone for %%VBLT%%b>90 seconds%%VBLT%%/b> (CVA: 60 s), Team A first; the presentation comes after the warm-up.%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>%%VBLT%%b>Using the whistle%%VBLT%%/b> %%VBLT%%span class="r">8.2%%VBLT%%/span>%%VBLT%%/td>%%VBLT%%td>Whistle to end every rally.%%VBLT%%/td>%%VBLT%%td>%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>No whistle needed for clear and obvious endings (clearly in or out, a serve into the net, a clear touch). Always show the hand signal.%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>%%VBLT%%b>Fake serve%%VBLT%%/b>%%VBLT%%/td>%%VBLT%%td>Not mentioned.%%VBLT%%/td>%%VBLT%%td>%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>Play on, then at the end of the rally a warning to the server (or the next misconduct sanction).%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>%%VBLT%%b>Coach and 1st referee%%VBLT%%/b>%%VBLT%%/td>%%VBLT%%td>The coach may not approach or question the 1st referee; questions go to the 2nd (or 3rd) referee.%%VBLT%%/td>%%VBLT%%td>%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>Unchanged: the FIVB coach&ndash;1st referee test is %%VBLT%%b>not adopted%%VBLT%%/b>. Keep coach&ndash;2nd referee contact minimal and courteous.%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>%%VBLT%%b>Ceiling%%VBLT%%/b> %%VBLT%%span class="r">8.4.2%%VBLT%%/span>%%VBLT%%/td>%%VBLT%%td>The ceiling is &ldquo;out&rdquo;.%%VBLT%%/td>%%VBLT%%td>%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>Unchanged: the FIVB ceiling test is %%VBLT%%b>not adopted%%VBLT%%/b>.%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>%%VBLT%%b>Injuries%%VBLT%%/b> %%VBLT%%span class="r">17.1%%VBLT%%/span>%%VBLT%%/td>%%VBLT%%td>Stop play only for obvious trauma or blood.%%VBLT%%/td>%%VBLT%%td>%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>For a suspected %%VBLT%%b>concussion%%VBLT%%/b>, the player&rsquo;s wellbeing comes first: Volleyball England&rsquo;s %%VBLT%%b>recognise and remove%%VBLT%%/b> protocol applies and can&rsquo;t be overruled.%%VBLT%%/td>%%VBLT%%/tr>
+        %%VBLT%%/tbody>
+      %%VBLT%%/table>
+      %%VBLT%%p class="note">Everything else in the 2024 guidelines still matches the 2025&ndash;2028 rules. Positions, screening, ball handling, the block, interruptions, the Libero and sanctions are unchanged.%%VBLT%%/p>
+    %%VBLT%%/section>
+  %%VBLT%%/div>
+
+  %%VBLT%%h2 class="part" id="spirit">Smooth refereeing%%VBLT%%small>Introduction and general principles%%VBLT%%/small>%%VBLT%%/h2>
+  %%VBLT%%div class="grid">
+    %%VBLT%%section class="card wide" style="--c:var(--c1)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">&#9733;%%VBLT%%/div>%%VBLT%%h3>The philosophy%%VBLT%%small>Introduction%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%div class="two">
+        %%VBLT%%div class="box">%%VBLT%%h4>Stay in the background%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>Intervene %%VBLT%%b>as little as possible%%VBLT%%/b>, and keep the match flowing as entertainment.%%VBLT%%/li>
+          %%VBLT%%li>The good referee stays in the background; the bad one &ldquo;hunts&rdquo; for faults.%%VBLT%%/li>
+          %%VBLT%%li>%%VBLT%%b>Reward%%VBLT%%/b> spectacular, exciting play in the spirit of the rules.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box">%%VBLT%%h4>Emotions are allowed%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>Tell %%VBLT%%b>normal emotions%%VBLT%%/b> under stress from real, deliberate unsportsmanlike behaviour.%%VBLT%%/li>
+          %%VBLT%%li>Don&rsquo;t punish spontaneous reactions: standing to cheer a great rally or to encourage is fine.%%VBLT%%/li>
+          %%VBLT%%li>%%VBLT%%b>Deliberate%%VBLT%%/b> negative gestures to opponents, or protests against decisions, are sanctioned.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box">%%VBLT%%h4>Call what you see%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>Only whistle faults that you actually %%VBLT%%b>see%%VBLT%%/b>.%%VBLT%%/li>
+          %%VBLT%%li>Judge the contact itself, not the body position before or after, or the sound.%%VBLT%%/li>
+          %%VBLT%%li>Whistle quickly and with certainty; don&rsquo;t be swayed by the crowd or players (rule 28 guidance).%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+      %%VBLT%%/div>
+    %%VBLT%%/section>
+  %%VBLT%%/div>
+
+  %%VBLT%%h2 class="part" id="play">Playing actions%%VBLT%%small>Guidelines on Rules 1&ndash;14%%VBLT%%/small>%%VBLT%%/h2>
+  %%VBLT%%div class="grid">
+
+    %%VBLT%%section class="card" style="--c:var(--c6)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">1%%VBLT%%/div>%%VBLT%%h3>Court, net and ball%%VBLT%%small>Rules 1&ndash;3%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%ul>
+        %%VBLT%%li>%%VBLT%%span class="r">1%%VBLT%%/span>Before the match check: lines %%VBLT%%b>exactly 5 cm%%VBLT%%/b> wide; the court is square (diagonals of each half %%VBLT%%b>12.73 m%%VBLT%%/b>); line colours contrast; no wet patches or bumps.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">2%%VBLT%%/span>Throw a ball into the net: it must %%VBLT%%b>bounce off%%VBLT%%/b> a tight net. Antennae on opposite sides at position 4, above the outer edge of the side lines.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">2%%VBLT%%/span>Don&rsquo;t start if the mesh or a band is %%VBLT%%b>torn%%VBLT%%/b>.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">2%%VBLT%%/span>The 2nd referee %%VBLT%%b>measures the net%%VBLT%%/b> before the toss (rod marked 243/245 cm men, 224/226 cm women), watched by the 1st referee.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">2%%VBLT%%/span>Check posts and the referee stand for dangerous parts (winches, cables).%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">3%%VBLT%%/span>The 2nd referee takes all match balls and checks they are %%VBLT%%b>identical%%VBLT%%/b> (colour, size, weight, pressure).%%VBLT%%/li>
+      %%VBLT%%/ul>
+    %%VBLT%%/section>
+
+    %%VBLT%%section class="card" style="--c:var(--c6)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">4%%VBLT%%/div>%%VBLT%%h3>Teams and team leaders%%VBLT%%small>Rules 4&ndash;5%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%ul>
+        %%VBLT%%li>%%VBLT%%span class="r">4%%VBLT%%/span>Check the uniforms and the %%VBLT%%b>captain&rsquo;s stripe%%VBLT%%/b> (8 &times; 2 cm, clearly visible). Shirts tucked in where possible &ndash; ask politely.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">4%%VBLT%%/span>Cross-check the %%VBLT%%b>numbers on the shirts%%VBLT%%/b> against the scoresheet before the match, so mistakes don&rsquo;t surface later.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">4%%VBLT%%/span>Same colours: the team listed %%VBLT%%b>first%%VBLT%%/b> changes.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">5%%VBLT%%/span>Know at all times who the %%VBLT%%b>game captain%%VBLT%%/b> and the coach are. Only they may intervene.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">5%%VBLT%%/span>When the game captain asks, explain the decision %%VBLT%%b>briefly%%VBLT%%/b>, using rule terms (and the hand signal).%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">5%%VBLT%%/span>The coach may only ask for time-outs and substitutions, and may ask the scorer about the score or interruptions used.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">5%%VBLT%%/span>The 2nd referee shouldn&rsquo;t %%VBLT%%b>ignore%%VBLT%%/b> a coach who politely asks about a playing action: a short, clear answer prevents protests.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">5%%VBLT%%/span>Substitutes stay on the bench or in the warm-up area: %%VBLT%%b>no balls%%VBLT%%/b>, but stretch bands are fine.%%VBLT%%/li>
+      %%VBLT%%/ul>
+    %%VBLT%%/section>
+
+    %%VBLT%%section class="card" style="--c:var(--c5)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">7%%VBLT%%/div>%%VBLT%%h3>Line-up and positions%%VBLT%%small>Rules 6&ndash;7, 24%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%ul>
+        %%VBLT%%li>%%VBLT%%span class="r">7%%VBLT%%/span>The 2nd referee and scorer check that the line-up numbers are on the scoresheet; if not, a corrected sheet changes %%VBLT%%b>only%%VBLT%%/b> the wrong position.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">7%%VBLT%%/span>Ask for the next set&rsquo;s line-up %%VBLT%%b>as soon as a set ends%%VBLT%%/b>; a coach who keeps delaying it gets a delay sanction.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">7%%VBLT%%/span>After a %%VBLT%%b>positional fault%%VBLT%%/b>, signal and point out the two players; if they don&rsquo;t correct themselves, the referee does. The game captain may be shown the line-up sheet (cover the opponent&rsquo;s).%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">7.7.1.1%%VBLT%%/span>Wrong server found only %%VBLT%%b>after%%VBLT%%/b> the rally: the receiving team gets just %%VBLT%%b>one point%%VBLT%%/b>; check the order before the next rally.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">7.4%%VBLT%%/span>Apply the position rule %%VBLT%%b>exactly%%VBLT%%/b> as written: %%VBLT%%b>no tolerance%%VBLT%%/b>.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">6%%VBLT%%/span>An %%VBLT%%b>interrupted rally%%VBLT%%/b> (injury, interference) is incomplete: no regular interruptions, except a forced substitution for an injured or sanctioned player.%%VBLT%%/li>
+      %%VBLT%%/ul>
+      %%VBLT%%div class="cb">%%VBLT%%span class="ch2">%%VBLT%%span class="upd">CHANGED 2025%%VBLT%%/span>Serving team%%VBLT%%/span>Positional faults are now checked on the %%VBLT%%b>receiving team only%%VBLT%%/b> %%VBLT%%span class="r">7.4%%VBLT%%/span>. %%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>Receivers may move once the server starts the serving motion.%%VBLT%%/div>
+    %%VBLT%%/section>
+
+    %%VBLT%%section class="card" style="--c:var(--c3)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">8%%VBLT%%/div>%%VBLT%%h3>Ball in and out%%VBLT%%small>Rule 8%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%ul>
+        %%VBLT%%li>%%VBLT%%span class="r">8.4.1%%VBLT%%/span>&ldquo;%%VBLT%%b>Completely%%VBLT%%/b>&rdquo; outside matters: if the ball, as it compresses, touches the line %%VBLT%%b>at any moment%%VBLT%%/b>, it is %%VBLT%%b>in%%VBLT%%/b>.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">8.4.3%%VBLT%%/span>Cables beyond the net&rsquo;s length, the posts and the referee&rsquo;s chair are %%VBLT%%b>not%%VBLT%%/b> part of the net: a ball touching them is %%VBLT%%b>&ldquo;out&rdquo;%%VBLT%%/b> (both referees whistle; line judges wave and point).%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">8.4.2%%VBLT%%/span>Ball hits a line judge, the 2nd referee or a coach in the free zone: %%VBLT%%b>out%%VBLT%%/b>. A player who uses them for support commits an %%VBLT%%b>assisted hit%%VBLT%%/b> %%VBLT%%span class="r">9.1.3%%VBLT%%/span> (no replay).%%VBLT%%/li>
+      %%VBLT%%/ul>
+      %%VBLT%%div class="cb nbx">%%VBLT%%span class="ch2">%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>Reduced whistle%%VBLT%%/span>Clear endings (clearly in or out, serve into the net, a clear touch) don&rsquo;t need a whistle &ndash; but always show the signal.%%VBLT%%/div>
+    %%VBLT%%/section>
+
+    %%VBLT%%section class="card wide" style="--c:var(--c2)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">9%%VBLT%%/div>%%VBLT%%h3>Ball handling%%VBLT%%small>Rule 9%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%div class="two">
+        %%VBLT%%div class="box">%%VBLT%%h4>How to judge%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>Allow overhand finger contact and any other %%VBLT%%b>legal%%VBLT%%/b> contact.%%VBLT%%/li>
+          %%VBLT%%li>%%VBLT%%span class="r">9.2.2%%VBLT%%/span>A %%VBLT%%b>throw%%VBLT%%/b> is two actions: catching, then throwing. Playing the ball means it %%VBLT%%b>rebounds%%VBLT%%/b> from the contact.%%VBLT%%/li>
+          %%VBLT%%li>Only whistle %%VBLT%%b>obvious%%VBLT%%/b> handling faults, to encourage long rallies.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box">%%VBLT%%h4>Be lenient when&hellip;%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>the setter has to %%VBLT%%b>run%%VBLT%%/b>, act very fast or %%VBLT%%b>jump near the net%%VBLT%%/b> to set;%%VBLT%%/li>
+          %%VBLT%%li>a player has to react quickly to a ball off the block or a team-mate;%%VBLT%%/li>
+          %%VBLT%%li>it&rsquo;s the team&rsquo;s %%VBLT%%b>first contact%%VBLT%%/b>: free, unless caught or thrown;%%VBLT%%/li>
+          %%VBLT%%li>a player chases the ball along the whole score table, including on the opponent&rsquo;s side.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box">%%VBLT%%h4>A &ldquo;first hit&rdquo; in four cases%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>Service reception.%%VBLT%%/li>
+          %%VBLT%%li>Attack reception (any attack, not only spikes).%%VBLT%%/li>
+          %%VBLT%%li>A ball off the %%VBLT%%b>opponent&rsquo;s%%VBLT%%/b> block.%%VBLT%%/li>
+          %%VBLT%%li>A ball off %%VBLT%%b>your own%%VBLT%%/b> block.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box bad">%%VBLT%%h4>Tips and catches%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>A %%VBLT%%b>tip%%VBLT%%/b>: an attack, completely above the net, played gently with one hand or fingers.%%VBLT%%/li>
+          %%VBLT%%li>Fault if the ball doesn&rsquo;t rebound at once: accompanied, thrown, or its direction changed %%VBLT%%b>more than once%%VBLT%%/b>.%%VBLT%%/li>
+          %%VBLT%%li>A blocker who holds, lifts, pushes or carries the ball: a %%VBLT%%b>catch%%VBLT%%/b> (don&rsquo;t exaggerate).%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+      %%VBLT%%/div>
+      %%VBLT%%div class="cb nbx">%%VBLT%%span class="ch2">%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>Second contact and &ldquo;push &ndash; catch &ndash; throw&rdquo;%%VBLT%%/span>Consecutive contacts in one %%VBLT%%b>overhand finger%%VBLT%%/b> action on the %%VBLT%%b>2nd contact%%VBLT%%/b> are not a fault if the ball stays on your side. Apply push &ndash; catch &ndash; throw strictly: a tip is one hand, short, in a straight line. A double contact on an %%VBLT%%b>attack%%VBLT%%/b> is a fault.%%VBLT%%/div>
+    %%VBLT%%/section>
+
+    %%VBLT%%section class="card wide" style="--c:var(--c4)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">11%%VBLT%%/div>%%VBLT%%h3>At the net, and interference%%VBLT%%small>Rules 10&ndash;11%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%div class="two">
+        %%VBLT%%div class="box">%%VBLT%%h4>Net contact%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>Touching the net %%VBLT%%b>between the antennae%%VBLT%%/b> while playing, trying to play or %%VBLT%%b>faking%%VBLT%%/b> a play on the ball: %%VBLT%%b>net fault%%VBLT%%/b>.%%VBLT%%/li>
+          %%VBLT%%li>The %%VBLT%%b>action of playing%%VBLT%%/b> lasts until the player lands safely and is ready for the next action, and includes players close to the ball trying to play it.%%VBLT%%/li>
+          %%VBLT%%li>A ball driven into the net pushes the net into a player: %%VBLT%%b>no fault%%VBLT%%/b>. The player may protect the body but may not actively redirect the ball.%%VBLT%%/li>
+          %%VBLT%%li>%%VBLT%%b>Hair%%VBLT%%/b> touching the net: only a fault if it clearly affected the opponent or stopped the rally (e.g. a ponytail caught in the net).%%VBLT%%/li>
+          %%VBLT%%li>The net outside the antennae, cables, posts: %%VBLT%%b>never%%VBLT%%/b> a fault unless the net&rsquo;s structure is affected or it&rsquo;s deliberate.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box bad">%%VBLT%%h4>Interference%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>Moving deliberately towards the net to change its rebound.%%VBLT%%/li>
+          %%VBLT%%li>Catching the net and flinging the ball out (%%VBLT%%b>sling shot%%VBLT%%/b>).%%VBLT%%/li>
+          %%VBLT%%li>Stopping an opponent from legally reaching the ball.%%VBLT%%/li>
+          %%VBLT%%li>Breaking or catching the ropes.%%VBLT%%/li>
+          %%VBLT%%li>Accidental contact between opponents competing for the ball is %%VBLT%%b>not%%VBLT%%/b> a fault &ndash; but %%VBLT%%b>deliberate%%VBLT%%/b> contact to cause a fault or fool the referee: rally stopped, point to the opponent, and at least a %%VBLT%%b>penalty%%VBLT%%/b>.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box">%%VBLT%%h4>Centre line, and who watches what%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>%%VBLT%%span class="r">11.2.2.1%%VBLT%%/span>A foot landing in the opponent&rsquo;s court is legal only if part of it is %%VBLT%%b>on or above the centre line%%VBLT%%/b>.%%VBLT%%/li>
+          %%VBLT%%li>The %%VBLT%%b>1st referee%%VBLT%%/b> follows the ball; the %%VBLT%%b>2nd referee%%VBLT%%/b> watches net faults along the whole net (from the blockers&rsquo; side).%%VBLT%%/li>
+          %%VBLT%%li>Watch balls that %%VBLT%%b>brush the block%%VBLT%%/b> and go out.%%VBLT%%/li>
+          %%VBLT%%li>Players and coaches in the free zone must make room for a player chasing the ball; the 2nd referee moves out of the way without turning away from play.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+      %%VBLT%%/div>
+      %%VBLT%%div class="cb">%%VBLT%%span class="ch2">%%VBLT%%span class="upd">CHANGED 2025%%VBLT%%/span>Playing the ball back from the opponent&rsquo;s free zone %%VBLT%%span class="r">10.1.2%%VBLT%%/span>%%VBLT%%/span>Allowed only for a ball from the team&rsquo;s %%VBLT%%b>first hit%%VBLT%%/b>, crossing outside the antennae and coming back outside them on the same side. A %%VBLT%%b>2nd or 3rd hit%%VBLT%%/b> crossing outside the crossing space towards the opponent&rsquo;s free zone: whistle %%VBLT%%b>&ldquo;out&rdquo; at once%%VBLT%%/b>. A ball that crossed %%VBLT%%b>inside%%VBLT%%/b> the crossing space into the opponent&rsquo;s free zone and is touched while being chased back: %%VBLT%%b>&ldquo;out&rdquo;%%VBLT%%/b>, whistled at the contact.%%VBLT%%/div>
+    %%VBLT%%/section>
+
+    %%VBLT%%section class="card" style="--c:var(--c2)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">12%%VBLT%%/div>%%VBLT%%h3>Service and screening%%VBLT%%small>Rule 12%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%ul>
+        %%VBLT%%li>%%VBLT%%span class="r">12.3%%VBLT%%/span>To authorise the serve, the server just needs to %%VBLT%%b>have the ball%%VBLT%%/b> &ndash; don&rsquo;t wait until they&rsquo;re &ldquo;ready&rdquo;. Whistle as soon as they step into the service zone, even with their back turned, to cut out time-wasting rituals.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">12.4.4%%VBLT%%/span>The %%VBLT%%b>8 seconds%%VBLT%%/b> start at the 1st referee&rsquo;s whistle. A server who deliberately delays coming to the zone or taking the ball: delay sanction.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">12.4.3%%VBLT%%/span>The server may start the run-up outside the zone, but the foot making the %%VBLT%%b>last contact%%VBLT%%/b> before take-off must be fully inside the service zone.%%VBLT%%/li>
+        %%VBLT%%li>Don&rsquo;t authorise the serve if a team has the %%VBLT%%b>wrong number of players%%VBLT%%/b> on court, or a Libero has rotated to position 4 without being replaced: wait, remind, then a delay sanction if needed.%%VBLT%%/li>
+      %%VBLT%%/ul>
+      %%VBLT%%div class="cb bad2">%%VBLT%%span class="ch2">Screening %%VBLT%%span class="r">12.5%%VBLT%%/span>%%VBLT%%/span>Watch for players of the serving team who %%VBLT%%b>wave arms, jump, move sideways or stand grouped%%VBLT%%/b> so that the receivers can&rsquo;t see the server %%VBLT%%b>and%%VBLT%%/b> the ball until it crosses the net. If the ball can be seen clearly all the way, it is %%VBLT%%b>not%%VBLT%%/b> a screen. A team %%VBLT%%b>clearly grouped%%VBLT%%/b> to screen, or players with %%VBLT%%b>hands above head height%%VBLT%%/b> (protecting the head is fine): the 1st referee may whistle to tell them to separate &ndash; if they don&rsquo;t, the 1st referee %%VBLT%%b>must call the screen%%VBLT%%/b>.%%VBLT%%/div>
+    %%VBLT%%/section>
+
+    %%VBLT%%section class="card" style="--c:var(--c7)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">13%%VBLT%%/div>%%VBLT%%h3>Attack and block%%VBLT%%small>Rules 13&ndash;14%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%ul>
+        %%VBLT%%li>%%VBLT%%span class="r">13%%VBLT%%/span>A back-row or Libero attack fault happens only once the attack is %%VBLT%%b>completed%%VBLT%%/b> (the ball fully crosses the net plane or touches an opponent).%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">14.3%%VBLT%%/span>A blocker may block beyond the net a ball heading to the blocker&rsquo;s court after the opponent&rsquo;s 1st or 2nd contact, if %%VBLT%%b>no opponent%%VBLT%%/b> is close enough to play it. If an opponent is about to play a ball on their own side, touching it first is a fault.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">14.3%%VBLT%%/span>After the opponent&rsquo;s %%VBLT%%b>3rd%%VBLT%%/b> contact any ball may be blocked in their space &ndash; but %%VBLT%%b>blocked%%VBLT%%/b>, not attacked.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">14.3%%VBLT%%/span>Sets and passes that aren&rsquo;t going over the net may not be blocked beyond the net (except after the 3rd contact).%%VBLT%%/li>
+        %%VBLT%%li>Reaching over the net and %%VBLT%%b>spiking%%VBLT%%/b> instead of blocking is a fault: a spike has a %%VBLT%%b>back swing%%VBLT%%/b>, a block doesn&rsquo;t.%%VBLT%%/li>
+        %%VBLT%%li>The ball touching the %%VBLT%%b>feet%%VBLT%%/b> during the same block action: no fault, still a block.%%VBLT%%/li>
+      %%VBLT%%/ul>
+    %%VBLT%%/section>
+  %%VBLT%%/div>
+
+  %%VBLT%%h2 class="part" id="inter">Interruptions and the Libero%%VBLT%%small>Guidelines on Rules 15&ndash;19%%VBLT%%/small>%%VBLT%%/h2>
+  %%VBLT%%div class="grid">
+
+    %%VBLT%%section class="card wide" style="--c:var(--c5)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">15%%VBLT%%/div>%%VBLT%%h3>Time-outs and substitutions%%VBLT%%small>Rule 15%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%div class="two">
+        %%VBLT%%div class="box">%%VBLT%%h4>Time-outs%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>The coach must use the %%VBLT%%b>official hand signal%%VBLT%%/b>. Standing up or calling out: make sure they really want one before granting or rejecting.%%VBLT%%/li>
+          %%VBLT%%li>Rejected request: decide whether it was meant to %%VBLT%%b>delay%%VBLT%%/b>, and sanction if so.%%VBLT%%/li>
+          %%VBLT%%li>Teams may go back on court early, but play only restarts when the time is up.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box">%%VBLT%%h4>Substitutions%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>The %%VBLT%%b>request%%VBLT%%/b> is the moment the substitute enters the substitution zone.%%VBLT%%/li>
+          %%VBLT%%li>The 2nd referee stands between the post and the scorer&rsquo;s table and crosses the arms to let the players change, unless the scorer says it&rsquo;s illegal.%%VBLT%%/li>
+          %%VBLT%%li>Several substitutions (paper scoresheet): one %%VBLT%%b>pair at a time%%VBLT%%/b>, the substitutes arriving together; allow a small gap if it causes no delay.%%VBLT%%/li>
+          %%VBLT%%li>A substitution %%VBLT%%b>before the set%%VBLT%%/b> is allowed and recorded (coach uses the hand signal).%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box">%%VBLT%%h4>Keep it smooth%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>Minimise delay sanctions: a player not ready (wrong paddle, still in a tracksuit, arriving late) should simply be %%VBLT%%b>stopped%%VBLT%%/b> before entering the zone.%%VBLT%%/li>
+          %%VBLT%%li>A player who walks into the zone by mistake and goes straight back: no request, no sanction.%%VBLT%%/li>
+          %%VBLT%%li>No delay caused: reject without a sanction.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box bad">%%VBLT%%h4>Illegal vs. a request for an illegal substitution%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>%%VBLT%%span class="r">15.9%%VBLT%%/span>%%VBLT%%b>Illegal substitution%%VBLT%%/b>: noticed only after play restarted &ndash; point and serve to the opponent, points since cancelled.%%VBLT%%/li>
+          %%VBLT%%li>%%VBLT%%span class="r">16.1.3%%VBLT%%/span>%%VBLT%%b>Request%%VBLT%%/b> for an illegal substitution spotted at the time: rejected and a %%VBLT%%b>delay%%VBLT%%/b> sanction.%%VBLT%%/li>
+          %%VBLT%%li>After a request rejected with a %%VBLT%%b>delay warning%%VBLT%%/b>, no other time-out or substitution until the next rally is completed (except forced ones for injury or a sanction).%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+      %%VBLT%%/div>
+      %%VBLT%%div class="cb nbx">%%VBLT%%span class="ch2">%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>Eight substitutions%%VBLT%%/span>Volleyball England competitions allow %%VBLT%%b>eight%%VBLT%%/b> substitutions per set (FIVB rule: six). The 2nd referee tells the coach at the %%VBLT%%b>7th and 8th%%VBLT%%/b>; a %%VBLT%%b>9th%%VBLT%%/b> request is improper.%%VBLT%%/div>
+    %%VBLT%%/section>
+
+    %%VBLT%%section class="card" style="--c:var(--c4)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">16%%VBLT%%/div>%%VBLT%%h3>Improper request or delay?%%VBLT%%small>Rule 16%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%div class="two">
+        %%VBLT%%div class="box">%%VBLT%%h4>Improper request (first time)%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>Time-out asked for after the service whistle or during a rally.%%VBLT%%/li>
+          %%VBLT%%li>A 3rd time-out, or one substitution too many, for the first time.%%VBLT%%/li>
+          %%VBLT%%li>A 2nd substitution request before the next completed rally (unless forced).%%VBLT%%/li>
+          %%VBLT%%li>Rejected with %%VBLT%%b>no sanction%%VBLT%%/b>, recorded on the scoresheet &ndash; if it actually delayed play, it&rsquo;s a delay.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box bad">%%VBLT%%h4>Delay%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>Repeating %%VBLT%%b>any%%VBLT%%/b> improper request.%%VBLT%%/li>
+          %%VBLT%%li>Requesting an illegal substitution, found before the next serve.%%VBLT%%/li>
+          %%VBLT%%li>Repeating a %%VBLT%%b>late Libero replacement%%VBLT%%/b> (after the whistle, before the serve).%%VBLT%%/li>
+          %%VBLT%%li>Not replacing the Libero who rotates to position 4, if it delays play.%%VBLT%%/li>
+          %%VBLT%%li>Calling moppers without reason, or using a &ldquo;wet floor&rdquo; to delay after a time-out.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+      %%VBLT%%/div>
+      %%VBLT%%p class="note">Don&rsquo;t call the game captain to the stand to explain a delay sanction &ndash; it causes more delay. Players who wipe the floor themselves do so at their own risk: the serve isn&rsquo;t held up for them.%%VBLT%%/p>
+    %%VBLT%%/section>
+
+    %%VBLT%%section class="card" style="--c:var(--c6)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">17%%VBLT%%/div>%%VBLT%%h3>Injuries and intervals%%VBLT%%small>Rules 15, 17&ndash;18%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%ul>
+        %%VBLT%%li>%%VBLT%%span class="r">17.1%%VBLT%%/span>Stop play %%VBLT%%b>only%%VBLT%%/b> for an obvious trauma or blood, with a clear danger to the player or others.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">15.7%%VBLT%%/span>Injured player: a %%VBLT%%b>normal%%VBLT%%/b> substitution first; if not possible, an %%VBLT%%b>exceptional%%VBLT%%/b> substitution with any player not on court (not the Libero or their replacement player).%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">15.8%%VBLT%%/span>Expelled or disqualified: legal substitution first; the coach %%VBLT%%b>may%%VBLT%%/b> (doesn&rsquo;t have to) use an exceptional substitution. That player can&rsquo;t return in the match.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">18%%VBLT%%/span>Intervals: players may warm up with balls %%VBLT%%b>other than%%VBLT%%/b> the match balls, which stay with the ball retrievers.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">18.2.2%%VBLT%%/span>Change of courts at 8 in the deciding set: players go straight to their positions; the 2nd referee checks positions and that the scorer is ready.%%VBLT%%/li>
+      %%VBLT%%/ul>
+      %%VBLT%%div class="cb nbx">%%VBLT%%span class="ch2">%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>Concussion%%VBLT%%/span>Wellbeing first. Without a health professional present, Volleyball England&rsquo;s %%VBLT%%b>recognise and remove%%VBLT%%/b> protocol applies and can&rsquo;t be overruled.%%VBLT%%/div>
+    %%VBLT%%/section>
+
+    %%VBLT%%section class="card wide" style="--c:var(--c3)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">L%%VBLT%%/div>%%VBLT%%h3>The Libero%%VBLT%%small>Rule 19%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%div class="two">
+        %%VBLT%%div class="box">%%VBLT%%h4>Before and during%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>Two Liberos: the %%VBLT%%b>acting Libero%%VBLT%%/b> goes on the first Libero line on the scoresheet.%%VBLT%%/li>
+          %%VBLT%%li>The two Liberos may wear different uniforms from each other and from the team.%%VBLT%%/li>
+          %%VBLT%%li>The Libero may be the team or game captain.%%VBLT%%/li>
+          %%VBLT%%li>An %%VBLT%%b>illegal Libero replacement%%VBLT%%/b> is treated like an illegal substitution. The assistant scorer reports a replacement fault %%VBLT%%b>straight away%%VBLT%%/b>, not after the serve.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box">%%VBLT%%h4>Re-designation%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>The coach %%VBLT%%b>may%%VBLT%%/b> (doesn&rsquo;t have to) re-designate a new Libero from players not on court (not the replacement player).%%VBLT%%/li>
+          %%VBLT%%li>Done straight after an injury: like a replacement. Done later: like a substitution. Keep it informal.%%VBLT%%/li>
+          %%VBLT%%li>Libero %%VBLT%%b>unable to play%%VBLT%%/b> (injured, ill, expelled): the new Libero can go straight on in the same interruption.%%VBLT%%/li>
+          %%VBLT%%li>Libero %%VBLT%%b>declared unable%%VBLT%%/b> by the coach: the replaced player comes back on first; the new Libero waits one completed rally.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box">%%VBLT%%h4>Don&rsquo;t mix up%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>%%VBLT%%b>Exceptional substitution%%VBLT%%/b> of an injured player: anyone not on court, except the Libero and their replacement player.%%VBLT%%/li>
+          %%VBLT%%li>%%VBLT%%b>Re-designation%%VBLT%%/b> of a Libero: anyone not on court, except the acting Libero&rsquo;s replacement player or a Libero already declared unable.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+      %%VBLT%%/div>
+      %%VBLT%%div class="cb nbx">%%VBLT%%span class="ch2">%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>How many Liberos%%VBLT%%/span>FIVB senior rule: more than 12 players means two Liberos. NVL 2026&ndash;27: with 12&ndash;14 players, %%VBLT%%b>at least one%%VBLT%%/b> (two allowed). In the CVA league a Libero is optional.%%VBLT%%/div>
+    %%VBLT%%/section>
+  %%VBLT%%/div>
+
+  %%VBLT%%h2 class="part" id="conduct">Conduct and sanctions%%VBLT%%small>Guidelines on Rules 20&ndash;21%%VBLT%%/small>%%VBLT%%/h2>
+  %%VBLT%%div class="grid">
+    %%VBLT%%section class="card wide" style="--c:var(--c7)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">21%%VBLT%%/div>%%VBLT%%h3>Applying sanctions%%VBLT%%small>Rules 20&ndash;21%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%div class="two">
+        %%VBLT%%div class="box">%%VBLT%%h4>Principles%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>Respect and courtesy towards officials, opponents, team-mates and spectators %%VBLT%%span class="r">20.2.1%%VBLT%%/span>.%%VBLT%%/li>
+          %%VBLT%%li>A match is a show of the %%VBLT%%b>players%%VBLT%%/b>, not of the team officials: sanction a coach who goes too far, without hesitation.%%VBLT%%/li>
+          %%VBLT%%li>Excessive play-acting, or loud, aggressive or insulting appeals: apply the sanction scale %%VBLT%%b>strictly%%VBLT%%/b>.%%VBLT%%/li>
+          %%VBLT%%li>Use your personality to keep %%VBLT%%b>minor misconduct%%VBLT%%/b> under control %%VBLT%%span class="r">21.1%%VBLT%%/span>, so sanctions aren&rsquo;t needed later.%%VBLT%%/li>
+          %%VBLT%%li>Judge playing actions, don&rsquo;t chase small individual faults.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box">%%VBLT%%h4>How to give a sanction%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>%%VBLT%%b>Player on court:%%VBLT%%/b> whistle (as soon as possible if serious), call the player to the stand, show the card(s) and say why.%%VBLT%%/li>
+          %%VBLT%%li>%%VBLT%%b>Team member off court:%%VBLT%%/b> call the game captain, explain who and why; the captain informs the person, who acknowledges it.%%VBLT%%/li>
+          %%VBLT%%li>The 2nd referee has the scorer record it. If the scorer sees it breaks the sanction scale, they tell the 2nd referee, who tells the 1st, who corrects it.%%VBLT%%/li>
+          %%VBLT%%li>Expelled or disqualified players leave for the %%VBLT%%b>changing room%%VBLT%%/b>.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box">%%VBLT%%h4>Between sets%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>%%VBLT%%b>Penalty:%%VBLT%%/b> show the red card at the %%VBLT%%b>start of the next set%%VBLT%%/b>.%%VBLT%%/li>
+          %%VBLT%%li>%%VBLT%%b>Expulsion or disqualification:%%VBLT%%/b> tell the game captain %%VBLT%%b>straight away%%VBLT%%/b> (so the team isn&rsquo;t penalised twice), then show the cards at the start of the next set.%%VBLT%%/li>
+          %%VBLT%%li>Opponents exchanging unsportsmanlike words: the 2nd referee asks them to calm down, then tells the 1st referee if it continues.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+      %%VBLT%%/div>
+      %%VBLT%%div class="cb nbx">%%VBLT%%span class="ch2">%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>Fake serve%%VBLT%%/span>A fake serve to make the receivers move: play on, then at the end of the rally a %%VBLT%%b>warning%%VBLT%%/b> to the server (or the next misconduct sanction).%%VBLT%%/div>
+    %%VBLT%%/section>
+  %%VBLT%%/div>
+
+  %%VBLT%%h2 class="part" id="team">The referee team%%VBLT%%small>Guidelines on Rules 22&ndash;28%%VBLT%%/small>%%VBLT%%/h2>
+  %%VBLT%%div class="grid">
+
+    %%VBLT%%section class="card" style="--c:var(--c1)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">R1%%VBLT%%/div>%%VBLT%%h3>1st referee%%VBLT%%small>Rules 22&ndash;23%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%ul>
+        %%VBLT%%li>Work with the other officials and let them do their jobs; referee %%VBLT%%b>standing%%VBLT%%/b>.%%VBLT%%/li>
+        %%VBLT%%li>After the whistle, %%VBLT%%b>look at the line judge%%VBLT%%/b> or 2nd referee before giving the final signal; look at the 2nd referee after every rally and before every service whistle.%%VBLT%%/li>
+        %%VBLT%%li>Final say on whether a ball &ldquo;out&rdquo; was %%VBLT%%b>touched%%VBLT%%/b> by the block, after the line judges&rsquo; and 2nd referee&rsquo;s signals.%%VBLT%%/li>
+        %%VBLT%%li>Give the 2nd referee and scorer %%VBLT%%b>time%%VBLT%%/b> to record things; otherwise the 2nd referee must whistle to stop play.%%VBLT%%/li>
+        %%VBLT%%li>May overrule any colleague (or themselves): keep a decision if sure, change it if wrong, replay if both teams faulted at once.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%b>Only the 1st referee%%VBLT%%/b> gives misconduct and delay sanctions; others signal and report.%%VBLT%%/li>
+        %%VBLT%%li>Follow the ball; at the attack, watch the attacker and the ball.%%VBLT%%/li>
+        %%VBLT%%li>Colleague not up to the job or not objective: have them replaced.%%VBLT%%/li>
+      %%VBLT%%/ul>
+    %%VBLT%%/section>
+
+    %%VBLT%%section class="card" style="--c:var(--c1)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">R2%%VBLT%%/div>%%VBLT%%h3>2nd referee%%VBLT%%small>Rule 24%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%ul>
+        %%VBLT%%li>Same competence as the 1st referee; takes over if needed.%%VBLT%%/li>
+        %%VBLT%%li>At the net: net touches (standing on the %%VBLT%%b>blockers&rsquo; side%%VBLT%%/b>), centre-line penetration, the antenna on their side, back-row attacks and blocks, Libero block attempts (either referee may call these).%%VBLT%%/li>
+        %%VBLT%%li>Check positions against the line-up sheet (turn it clockwise as teams rotate); stand at position II or IV.%%VBLT%%/li>
+        %%VBLT%%li>Discrepancy with the line-up: call the game captain or coach to confirm.%%VBLT%%/li>
+        %%VBLT%%li>Keep the free zone clear (bottles, first-aid kits).%%VBLT%%/li>
+        %%VBLT%%li>During time-outs keep moving: teams by the bench, the scorer, the assistant scorer (Libero positions), the 1st referee, early re-entry, %%VBLT%%b>hidden Libero replacements%%VBLT%%/b>, six players back on court.%%VBLT%%/li>
+      %%VBLT%%/ul>
+      %%VBLT%%p class="note">%%VBLT%%b>First fault counts.%%VBLT%%/b> Each referee whistles faults in their own area straight away; once one has whistled, the other doesn&rsquo;t.%%VBLT%%/p>
+    %%VBLT%%/section>
+
+    %%VBLT%%section class="card" style="--c:var(--c6)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">S%%VBLT%%/div>%%VBLT%%h3>Scorer, assistant scorer, line judges%%VBLT%%small>Rules 25&ndash;27%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%ul>
+        %%VBLT%%li>%%VBLT%%b>Scorer:%%VBLT%%/b> checks line-up numbers are on the scoresheet; reports the %%VBLT%%b>2nd time-out%%VBLT%%/b> and the last two substitutions; checks the substitute&rsquo;s number; buzzer, hand waving and &ldquo;the request is illegal&rdquo; for an illegal request; both hands up when recorded; then checks the %%VBLT%%b>server%%VBLT%%/b> is in order.%%VBLT%%/li>
+        %%VBLT%%li>Records sanctions only when the 2nd referee says so; writes a remark for an injured player removed (number, set, score).%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%b>Assistant scorer:%%VBLT%%/b> keeps the Libero control sheet (R-6), checks the scoreboard, shows the 2nd referee the Libero positions during time-outs (one hand per team).%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%b>Line judges:%%VBLT%%/b> in/out on their line, server foot faults, balls over or outside the antenna on their side; signal clearly; relax between rallies; stand in the corners during time-outs.%%VBLT%%/li>
+      %%VBLT%%/ul>
+      %%VBLT%%div class="cb nbx">%%VBLT%%span class="ch2">%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>&nbsp;%%VBLT%%/span>With eight substitutions, the last two reported are the %%VBLT%%b>7th and 8th%%VBLT%%/b>.%%VBLT%%/div>
+    %%VBLT%%/section>
+
+    %%VBLT%%section class="card wide" style="--c:var(--c6)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">28%%VBLT%%/div>%%VBLT%%h3>Hand-signal sequences%%VBLT%%small>Rule 28%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%div class="two">
+        %%VBLT%%div class="box">%%VBLT%%h4>Who signals what%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>%%VBLT%%b>1st referee&rsquo;s call:%%VBLT%%/b> whistle &rarr; team to serve &rarr; fault &rarr; player (if needed). The 2nd referee doesn&rsquo;t copy it, just walks to the receiving team&rsquo;s side.%%VBLT%%/li>
+          %%VBLT%%li>%%VBLT%%b>2nd referee&rsquo;s call:%%VBLT%%/b> whistle &rarr; fault &rarr; player &rarr; pause &rarr; follow the 1st referee&rsquo;s team-to-serve signal. Signal on the %%VBLT%%b>side of the fault%%VBLT%%/b>, standing still.%%VBLT%%/li>
+          %%VBLT%%li>%%VBLT%%b>Both whistle different faults:%%VBLT%%/b> each shows their fault; only the 1st referee signals double fault and team to serve.%%VBLT%%/li>
+          %%VBLT%%li>%%VBLT%%b>Time-out:%%VBLT%%/b> usually signalled by the 2nd referee. %%VBLT%%b>Serve before the whistle%%VBLT%%/b> and %%VBLT%%b>end of set:%%VBLT%%/b> 1st referee only.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box">%%VBLT%%h4>&ldquo;Out&rdquo; or &ldquo;touched&rdquo;?%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>Straight out after the opponent&rsquo;s attack or block: %%VBLT%%b>out%%VBLT%%/b>.%%VBLT%%/li>
+          %%VBLT%%li>Attack touched by the defending team, then out: %%VBLT%%b>ball touched%%VBLT%%/b>.%%VBLT%%/li>
+          %%VBLT%%li>Ball out on the team&rsquo;s %%VBLT%%b>own%%VBLT%%/b> side after their 1st, 2nd or 3rd hit: %%VBLT%%b>ball touched%%VBLT%%/b>.%%VBLT%%/li>
+          %%VBLT%%li>Attack into the top of the net, then out on the attacker&rsquo;s side: %%VBLT%%b>out%%VBLT%%/b> and point at the attacker (or the blocker if the block touched it).%%VBLT%%/li>
+          %%VBLT%%li>Spike hits a coach or person out of play: %%VBLT%%b>out%%VBLT%%/b>.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box">%%VBLT%%h4>Other cases%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>Attack from the Libero&rsquo;s overhand set in the front zone: signal %%VBLT%%b>21%%VBLT%%/b> (attack hit fault) and point at the Libero.%%VBLT%%/li>
+          %%VBLT%%li>Ball doesn&rsquo;t cross the net after the 3rd hit: same player touches it again &rarr; %%VBLT%%b>double contact%%VBLT%%/b>; another player &rarr; %%VBLT%%b>four hits%%VBLT%%/b>.%%VBLT%%/li>
+          %%VBLT%%li>Use only official signals; correct a mistake only if done %%VBLT%%b>immediately%%VBLT%%/b>.%%VBLT%%/li>
+          %%VBLT%%li>Line judges&rsquo; flags matter too: the 1st referee corrects poor flag signals.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+      %%VBLT%%/div>
+    %%VBLT%%/section>
+
+    %%VBLT%%section class="card wide" style="--c:#7A8EA3">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">TV%%VBLT%%/div>%%VBLT%%h3>International events only%%VBLT%%small>Challenge, 3rd and reserve referee%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%div class="two">
+        %%VBLT%%div class="box">%%VBLT%%h4>Video challenge%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>Short English phrases: %%VBLT%%b>Who &ndash; What &ndash; When%%VBLT%%/b> (&ldquo;Challenge by team A &ndash; touch of the net &ndash; in the middle of a rally&rdquo;).%%VBLT%%/li>
+          %%VBLT%%li>Decide only when visually sure; doubt goes to the original call.%%VBLT%%/li>
+          %%VBLT%%li>A whistled fault shown to be wrong: %%VBLT%%b>replay%%VBLT%%/b>. An earlier fault found on the video decides the rally.%%VBLT%%/li>
+          %%VBLT%%li>The 1st referee makes the final decision, but overruling the challenge referee is a last resort.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box">%%VBLT%%h4>3rd and reserve referee%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>%%VBLT%%b>3rd referee%%VBLT%%/b> (when benches are behind the 1st referee): sits by the scorer, links the coaches and the 1st referee, checks the server order. The coach must not approach or question the 1st referee.%%VBLT%%/li>
+          %%VBLT%%li>%%VBLT%%b>Reserve referee:%%VBLT%%/b> replaces the 2nd referee, checks paddles, tablets and buzzers, keeps the free zone and warm-up area in order, hands the match balls to the 2nd referee.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+        %%VBLT%%div class="box">%%VBLT%%h4>Equipment and staff%%VBLT%%/h4>%%VBLT%%ul>
+          %%VBLT%%li>Five-ball system with six ball retrievers; balls rolled, not thrown.%%VBLT%%/li>
+          %%VBLT%%li>Quick moppers: no more than %%VBLT%%b>7 seconds%%VBLT%%/b> between the end of the rally and the service whistle.%%VBLT%%/li>
+          %%VBLT%%li>Serve clock: %%VBLT%%b>15 seconds%%VBLT%%/b> after the rally, restarting at 8 at the service whistle.%%VBLT%%/li>%%VBLT%%/ul>%%VBLT%%/div>
+      %%VBLT%%/div>
+    %%VBLT%%/section>
+  %%VBLT%%/div>
+
+  %%VBLT%%h2 class="part" id="match">Before, during and after the match%%VBLT%%small>Game management%%VBLT%%/small>%%VBLT%%/h2>
+  %%VBLT%%div class="grid">
+    %%VBLT%%section class="card" style="--c:var(--c3)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">&#9201;%%VBLT%%/div>%%VBLT%%h3>Match procedure%%VBLT%%small>Game management%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%ul>
+        %%VBLT%%li>Officials in uniform at least %%VBLT%%b>60 minutes%%VBLT%%/b> before the start; check the court, net, antennae, balls and equipment.%%VBLT%%/li>
+        %%VBLT%%li>1st referee late: the 2nd referee starts the procedures (and takes over if needed, with the reserve as 2nd).%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%b>Set intervals (3 min):%%VBLT%%/b> teams change sides as a group; at %%VBLT%%b>2&prime;30%%VBLT%%/b> the 2nd referee whistles (or the scorer buzzes) and the six players go on; the 2nd referee checks positions and lets the Libero on; at %%VBLT%%b>3&prime;00%%VBLT%%/b> the 1st referee whistles for the serve.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%b>Before the deciding set:%%VBLT%%/b> teams go to their benches and the captains come to the scorer&rsquo;s table for the toss.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%b>After the match:%%VBLT%%/b> referees stand in front of the chair; teams thank the referees and shake hands with the opponents; both referees check and sign the scoresheet and thank the scorers and line judges.%%VBLT%%/li>
+        %%VBLT%%li>Your job isn&rsquo;t over at the final whistle: report any unsportsmanlike behaviour afterwards under &ldquo;Remarks&rdquo;.%%VBLT%%/li>
+      %%VBLT%%/ul>
+    %%VBLT%%/section>
+
+    %%VBLT%%section class="card" style="--c:var(--c3)">
+      %%VBLT%%div class="ch">%%VBLT%%div class="ic">P%%VBLT%%/div>%%VBLT%%h3>Pre-match protocol%%VBLT%%small>FIVB international timings%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
+      %%VBLT%%table>
+        %%VBLT%%thead>%%VBLT%%tr>%%VBLT%%th>Minutes before start%%VBLT%%/th>%%VBLT%%th>What happens%%VBLT%%/th>%%VBLT%%/tr>%%VBLT%%/thead>
+        %%VBLT%%tbody>
+          %%VBLT%%tr>%%VBLT%%td>&minus;22%%VBLT%%/td>%%VBLT%%td>Referees check the net height%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>&minus;21%%VBLT%%/td>%%VBLT%%td>Toss; captains and coaches sign the scoresheet; the starting Libero is named%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>&minus;19%%VBLT%%/td>%%VBLT%%td>Teams line up and shake hands%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>&minus;18%%VBLT%%/td>%%VBLT%%td>Official warm-up at the net (10 min); line-ups for set 1 handed in%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>&minus;8%%VBLT%%/td>%%VBLT%%td>End of warm-up, floor mopped%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>&minus;3%%VBLT%%/td>%%VBLT%%td>Referees and starting players presented%%VBLT%%/td>%%VBLT%%/tr>
+          %%VBLT%%tr>%%VBLT%%td>0%%VBLT%%/td>%%VBLT%%td>2nd referee checks positions, lets the Libero on, gives the ball to the server; 1st referee whistles%%VBLT%%/td>%%VBLT%%/tr>
+        %%VBLT%%/tbody>
+      %%VBLT%%/table>
+      %%VBLT%%div class="cb nbx">%%VBLT%%span class="ch2">%%VBLT%%span class="new">NEW 26-27%%VBLT%%/span>NVL timings%%VBLT%%/span>Toss at %%VBLT%%b>&minus;17%%VBLT%%/b>, official warm-up from %%VBLT%%b>&minus;16%%VBLT%%/b> to %%VBLT%%b>&minus;4%%VBLT%%/b> (12 min), each team serves alone for %%VBLT%%b>90 s%%VBLT%%/b> (CVA: 60 s), presentation %%VBLT%%b>after%%VBLT%%/b> the warm-up.%%VBLT%%/div>
+    %%VBLT%%/section>
+  %%VBLT%%/div>
+
+  %%VBLT%%footer>
+    %%VBLT%%p>Based on the FIVB %%VBLT%%a href="https://www.fivb.com/volleyball/the-game/official-volleyball-rules/">Refereeing Guidelines and Instructions 2024%%VBLT%%/a> (FIVB Rules of the Game &amp; Refereeing Commission), checked against the FIVB Official Volleyball Rules 2025&ndash;2028 and the Volleyball England 2026&ndash;27 Pre-season Briefing (September 2026). See the %%VBLT%%b>FIVB Rules 25-28%%VBLT%%/b> and %%VBLT%%b>NVL Rules 26-27%%VBLT%%/b> cards for the rules themselves. Competitions may adapt some rules &ndash; check your league&rsquo;s regulations.%%VBLT%%/p>
+  %%VBLT%%/footer>
+%%VBLT%%/div>
+%%VBLT%%script data-vb-hub>
+(function(){
+  function send(){ try{ parent.postMessage({vbHub: window.name, h: document.documentElement.scrollHeight}, "*"); }catch(e){} }
+  if ("ResizeObserver" in window) new ResizeObserver(send).observe(document.documentElement);
+  window.addEventListener("load", send); send();
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var t = document.getElementById(a.getAttribute("href").slice(1));
+    e.preventDefault();
+    if (t) parent.postMessage({vbHub: window.name, scrollTo: t.getBoundingClientRect().top}, "*");
+  });
+})();
+%%VBLT%%/script>
+%%VBLT%%/body>
+%%VBLT%%/html>
+</script><script type="text/plain" id="src-vbrules">%%VBLT%%!DOCTYPE html>
 %%VBLT%%html lang="en">
 %%VBLT%%head>
 %%VBLT%%meta charset="utf-8">
@@ -7135,7 +7660,7 @@ if("ResizeObserver" in window)new ResizeObserver(s).observe(document.documentEle
       %%VBLT%%div class="ch">%%VBLT%%div class="ic">10%%VBLT%%/div>%%VBLT%%h3>The ball at the net%%VBLT%%small>Rule 10%%VBLT%%/small>%%VBLT%%/h3>%%VBLT%%/div>
       %%VBLT%%ul>
         %%VBLT%%li>%%VBLT%%span class="r">10.1.1%%VBLT%%/span>The ball sent to the opponent must cross the net within the %%VBLT%%b>crossing space%%VBLT%%/b>: above the net, between the antennae and their extension, below the ceiling.%%VBLT%%/li>
-        %%VBLT%%li>%%VBLT%%span class="r">10.1.2%%VBLT%%/span>A ball that crossed the net plane into the opponent&rsquo;s free zone wholly or partly through the %%VBLT%%b>external space%%VBLT%%/b> (outside the antennae) may be %%VBLT%%b>played back%%VBLT%%/b> within the team&rsquo;s hits, as long as the opponent court is not touched by the player and the ball comes back through the external space %%VBLT%%b>on the same side%%VBLT%%/b>. The opponent may not prevent this.%%VBLT%%/li>
+        %%VBLT%%li>%%VBLT%%span class="r">10.1.2%%VBLT%%/span>A ball from the team&rsquo;s %%VBLT%%b>first hit%%VBLT%%/b> that crossed the net plane into the opponent&rsquo;s free zone wholly or partly through the %%VBLT%%b>external space%%VBLT%%/b> (outside the antennae) may be %%VBLT%%b>played back%%VBLT%%/b> within the team&rsquo;s hits, as long as the player doesn&rsquo;t touch the opponent&rsquo;s court and the ball comes back through the external space %%VBLT%%b>on the same side%%VBLT%%/b> (otherwise it is &ldquo;out&rdquo;). The opponent may not prevent this. A %%VBLT%%b>2nd or 3rd hit%%VBLT%%/b> sent outside the crossing space is &ldquo;out&rdquo; straight away.%%VBLT%%/li>
         %%VBLT%%li>%%VBLT%%span class="r">10.1.3%%VBLT%%/span>A ball heading to the opponent&rsquo;s court through the %%VBLT%%b>lower space%%VBLT%%/b> (under the net) is in play until it has completely crossed the vertical plane of the net.%%VBLT%%/li>
         %%VBLT%%li>%%VBLT%%span class="r">10.2%%VBLT%%/span>While crossing the net, the ball %%VBLT%%b>may touch it%%VBLT%%/b> (including on the serve).%%VBLT%%/li>
         %%VBLT%%li>%%VBLT%%span class="r">10.3.1%%VBLT%%/span>A ball driven into the net may be %%VBLT%%b>recovered%%VBLT%%/b> within the team&rsquo;s three hits.%%VBLT%%/li>
