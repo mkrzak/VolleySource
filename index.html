@@ -107,7 +107,7 @@
     </button>
     <button class="hcard g-cva" type="button" data-key="fixtures" aria-pressed="false">
       <span class="htitle">CVA Fixtures</span>
-      <span class="hdesc">2026&ndash;27 women&rsquo;s and men&rsquo;s league tables and every game, with each CVC team&rsquo;s games and ref duties a tap away.</span>
+      <span class="hdesc">2026&ndash;27 women&rsquo;s, men&rsquo;s and Local league tables and every game, with each CVC team&rsquo;s games and ref duties a tap away.</span>
     </button>
     <a class="hcard hext g-cva" href="signup.html">
       <span class="htitle">CVA Game Sign-up</span>
@@ -255,6 +255,7 @@
   .vlink{color:var(--blue);font-weight:600;text-decoration:none} .vlink:hover{text-decoration:underline}
   .next .vlink{color:#9FD0FF}
   .fx .tm{font-weight:800;color:var(--ink)}
+  [hidden]{display:none!important}
   .clubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
   .club{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
   .club.cvc{border-color:#F6C391;background:var(--panS)}
@@ -288,7 +289,7 @@
   %%VBLT%%section class="card" id="tableCard">
     %%VBLT%%h2 id="tableTitle">League table%%VBLT%%/h2>
     %%VBLT%%div class="scroll">%%VBLT%%table id="table">%%VBLT%%/table>%%VBLT%%/div>
-    %%VBLT%%div class="key">Pd played · W won · L lost · SF/SA sets for/against · PF/PA points for/against · Pts league points. CVC teams in bold; the team you pick is highlighted.%%VBLT%%/div>
+    %%VBLT%%div class="key" id="tableKey">Pd played · W won · L lost · SF/SA sets for/against · PF/PA points for/against · Pts league points. CVC teams in bold; the team you pick is highlighted.%%VBLT%%/div>
   %%VBLT%%/section>
 
   %%VBLT%%section class="card" id="fixCard">
@@ -296,6 +297,7 @@
       %%VBLT%%h2 style="margin:0">Fixtures &amp; results%%VBLT%%/h2>
       %%VBLT%%div class="teams-bar" id="teamsBar">%%VBLT%%/div>
     %%VBLT%%/div>
+    %%VBLT%%p class="key" id="divNote" hidden style="margin:6px 0 0">%%VBLT%%/p>
     %%VBLT%%label class="refopt" id="refOpt" hidden>%%VBLT%%input type="checkbox" id="showRef" checked> Show their ref duties too%%VBLT%%/label>
     %%VBLT%%div style="margin-top:10px">%%VBLT%%button class="calbtn" id="calBtn" type="button">📅 Add these games to my calendar%%VBLT%%/button>%%VBLT%%/div>
     %%VBLT%%div class="calhelp" id="calHelp" hidden>%%VBLT%%/div>
@@ -368,7 +370,7 @@
     %%VBLT%%/div>
   %%VBLT%%/section>
 
-  %%VBLT%%footer>%%VBLT%%b>Times:%%VBLT%%/b> women&rsquo;s start times are from the CVA women&rsquo;s fixture list 2026-27. A time with %%VBLT%%b>*%%VBLT%%/b> is the home team&rsquo;s usual start time from the CVA clubs page (for games moved since the list). Men&rsquo;s start times and venues are from the CVA men&rsquo;s fixture list 2026-27; Ipswich Ravens home times are still to be confirmed. The home team confirms the time a week before. Ref = the team that provides the referees. Tap a venue to open it in Google Maps. Club contacts are from the CVA clubs page.%%VBLT%%/footer>
+  %%VBLT%%footer>%%VBLT%%b>Times:%%VBLT%%/b> women&rsquo;s start times are from the CVA women&rsquo;s fixture list 2026-27. A time with %%VBLT%%b>*%%VBLT%%/b> is the home team&rsquo;s usual start time from the CVA clubs page (for games moved since the list). Men&rsquo;s start times and venues are from the CVA men&rsquo;s fixture list 2026-27; Ipswich Ravens home times are still to be confirmed. The home team confirms the time a week before. Ref = the team that provides the referees. Tap a venue to open it in Google Maps. Club contacts are from the CVA clubs page. Local league: one-set games from the CVA Local pages (Winter 2026, Divisions 1 and 2), checked 9 December 2026; the CVA page gives no times or venues for these.%%VBLT%%/footer>
 %%VBLT%%/div>
 
 %%VBLT%%script>
@@ -472,7 +474,16 @@ const DIVS = {
       [39,"2027-01-06","St","C3","N","Stow"],
       [40,"2027-01-13","St","S1","N","Stow"] ] },
   M2: { name: "Men D2", url: "https://www.cambsvolleyball.org.uk/RCVALeagueN.php", empty: true },
-  L:  { name: "Local", url: "https://www.cambsvolleyball.org.uk/RCVALeagueB.php", empty: true },
+  L1: { name: "Local D1", local: true, checked: "2026-12-09", url: "https://www.cambsvolleyball.org.uk/RCVALeagueB.php?League=BL26&Divn=A1",
+    note: "Winter 2026 (played 18 Oct, 15 Nov and 6 Dec). Spring 2027 fixtures aren&rsquo;t booked on the CVA site yet: %%VBLT%%a class=\"lnk\" href=\"https://www.cambsvolleyball.org.uk/RCVALeagueB.php?League=BL26&Divn=B1\" target=\"_blank\" rel=\"noopener\">check Spring D1 ↗%%VBLT%%/a>",
+    names: {}, show: {}, cvc: ["CVC CX", "CVC INT-A"],
+    table: [["Darwin College",9,9,0,228,128,0,36,""],["CVC CX",9,7,2,213,138,1,31,""],["Friday Group",9,6,3,220,186,3,30,""],["Hills Road A",9,6,3,200,166,2,29,""],["CVC INT-A",9,4,5,176,208,0,21,""],["Rhinettes",9,1,8,180,202,4,16,""],["Rhinos Inter-1",9,2,7,120,206,2,14,"-3"],["St Johns College",9,1,8,97,200,1,10,"-3"]],
+    fix: [[1,"2026-10-18","CVC CX","Hills Road A","","","14-25",""],[2,"2026-10-18","CVC CX","Rhinos Inter-1","","","25-0","forfeit"],[3,"2026-10-18","Darwin College","CVC INT-A","","","25-13",""],[4,"2026-10-18","Friday Group","CVC INT-A","","","23-25",""],[5,"2026-10-18","Friday Group","Darwin College","","","26-27",""],[6,"2026-10-18","Hills Road A","Rhinos Inter-1","","","25-0","forfeit"],[7,"2026-10-18","Rhinettes","CVC INT-A","","","26-27",""],[8,"2026-10-18","Rhinettes","Darwin College","","","22-25",""],[9,"2026-10-18","Rhinettes","Friday Group","","","21-25",""],[10,"2026-10-18","St Johns College","CVC CX","","","13-25",""],[11,"2026-10-18","St Johns College","Hills Road A","","","20-25",""],[12,"2026-10-18","St Johns College","Rhinos Inter-1","","","25-0","forfeit"],[13,"2026-11-15","CVC CX","Rhinos Inter-1","","","25-12",""],[14,"2026-11-15","Darwin College","CVC INT-A","","","25-12",""],[15,"2026-11-15","Friday Group","CVC CX","","","21-25",""],[16,"2026-11-15","Friday Group","Rhinos Inter-1","","","25-13",""],[17,"2026-11-15","Hills Road A","CVC INT-A","","","25-19",""],[18,"2026-11-15","Hills Road A","Darwin College","","","5-25",""],[19,"2026-11-15","Rhinettes","CVC CX","","","22-25",""],[20,"2026-11-15","Rhinettes","Friday Group","","","12-25",""],[21,"2026-11-15","Rhinettes","Rhinos Inter-1","","","19-25",""],[22,"2026-11-15","St Johns College","CVC INT-A","","","11-25",""],[23,"2026-11-15","St Johns College","Darwin College","","","12-25",""],[24,"2026-11-15","St Johns College","Hills Road A","","","16-25",""],[25,"2026-12-06","CVC CX","Rhinettes","","","25-19",""],[26,"2026-12-06","CVC CX","St Johns College","","","25-0","forfeit"],[27,"2026-12-06","Darwin College","CVC CX","","","26-24",""],[28,"2026-12-06","Darwin College","St Johns College","","","25-0","forfeit"],[29,"2026-12-06","Friday Group","CVC INT-A","","","25-18",""],[30,"2026-12-06","Friday Group","Hills Road A","","","25-22",""],[31,"2026-12-06","Friday Group","Rhinos Inter-1","","","25-23",""],[32,"2026-12-06","Hills Road A","CVC INT-A","","","23-25",""],[33,"2026-12-06","Hills Road A","Rhinos Inter-1","","","25-22",""],[34,"2026-12-06","Rhinettes","Darwin College","","","14-25",""],[35,"2026-12-06","Rhinettes","St Johns College","","","25-0","forfeit"],[36,"2026-12-06","Rhinos Inter-1","CVC INT-A","","","25-12",""]] },
+  L2: { name: "Local D2", local: true, checked: "2026-12-09", url: "https://www.cambsvolleyball.org.uk/RCVALeagueB.php?League=BL26&Divn=A2",
+    note: "Winter 2026 (played 18 Oct, 15 Nov and 6 Dec). Spring 2027 fixtures aren&rsquo;t booked on the CVA site yet: %%VBLT%%a class=\"lnk\" href=\"https://www.cambsvolleyball.org.uk/RCVALeagueB.php?League=BL26&Divn=B2\" target=\"_blank\" rel=\"noopener\">check Spring D2 ↗%%VBLT%%/a>",
+    names: {}, show: {}, cvc: ["CVC INT-B"],
+    table: [["Cardiff 6th Form",9,9,0,226,149,0,36,""],["Trinity College",9,7,2,217,166,2,32,""],["Hills Road B",9,6,3,220,183,3,30,""],["CVC INT-B",9,4,5,201,170,2,23,""],["Abbey 6th Form",9,4,5,174,178,1,22,""],["Cambridge Swifts",9,3,6,175,199,1,19,""],["Rhinos Inter-2",9,1,8,173,200,3,15,""],["Girton College",9,2,7,73,214,1,10,"-6"]],
+    fix: [[1,"2026-10-18","Abbey 6th Form","CVC INT-B","","","25-22",""],[2,"2026-10-18","Abbey 6th Form","Girton College","","","25-0","forfeit"],[3,"2026-10-18","Cambridge Swifts","Hills Road B","","","22-25",""],[4,"2026-10-18","Cardiff 6th Form","Abbey 6th Form","","","25-18",""],[5,"2026-10-18","Cardiff 6th Form","CVC INT-B","","","25-19",""],[6,"2026-10-18","Cardiff 6th Form","Girton College","","","25-0","forfeit"],[7,"2026-10-18","Girton College","CVC INT-B","","","0-25","forfeit"],[8,"2026-10-18","Rhinos Inter-2","Cambridge Swifts","","","15-25",""],[9,"2026-10-18","Rhinos Inter-2","Hills Road B","","","19-25",""],[10,"2026-10-18","Trinity College","Cambridge Swifts","","","25-16",""],[11,"2026-10-18","Trinity College","Hills Road B","","","22-25",""],[12,"2026-10-18","Trinity College","Rhinos Inter-2","","","25-23",""],[13,"2026-11-15","Abbey 6th Form","CVC INT-B","","","25-18",""],[14,"2026-11-15","Abbey 6th Form","Rhinos Inter-2","","","25-13",""],[15,"2026-11-15","Abbey 6th Form","Trinity College","","","20-25",""],[16,"2026-11-15","CVC INT-B","Rhinos Inter-2","","","25-23",""],[17,"2026-11-15","CVC INT-B","Trinity College","","","18-25",""],[18,"2026-11-15","Cambridge Swifts","Girton College","","","18-25",""],[19,"2026-11-15","Cambridge Swifts","Hills Road B","","","26-24",""],[20,"2026-11-15","Cardiff 6th Form","Cambridge Swifts","","","25-14",""],[21,"2026-11-15","Cardiff 6th Form","Girton College","","","25-23",""],[22,"2026-11-15","Cardiff 6th Form","Hills Road B","","","26-24",""],[23,"2026-11-15","Girton College","Hills Road B","","","25-21",""],[24,"2026-11-15","Trinity College","Rhinos Inter-2","","","25-15",""],[25,"2026-12-06","Abbey 6th Form","Cardiff 6th Form","","","16-25",""],[26,"2026-12-06","CVC INT-B","Girton College","","","25-0","forfeit"],[27,"2026-12-06","CVC INT-B","Hills Road B","","","24-26",""],[28,"2026-12-06","CVC INT-B","Rhinos Inter-2","","","25-21",""],[29,"2026-12-06","Cambridge Swifts","Abbey 6th Form","","","25-10",""],[30,"2026-12-06","Cardiff 6th Form","Cambridge Swifts","","","25-15",""],[31,"2026-12-06","Cardiff 6th Form","Trinity College","","","25-20",""],[32,"2026-12-06","Hills Road B","Girton College","","","25-0","forfeit"],[33,"2026-12-06","Hills Road B","Rhinos Inter-2","","","25-19",""],[34,"2026-12-06","Rhinos Inter-2","Girton College","","","25-0","forfeit"],[35,"2026-12-06","Trinity College","Abbey 6th Form","","","25-10",""],[36,"2026-12-06","Trinity College","Cambridge Swifts","","","25-14",""]] },
 };
 /* usual home start time (CVA clubs page): [weekdays 0=Sun..6=Sat, time]; used only when the game falls on that day */
 const SLOT = { "Bury Bobcats1 (W)": [[0], "13:00"], "CVC (W) MxJnr": [[1, 3], "19:00"], "CVC1 (W) Tigers": [[1], "19:00"], "CVC2 (W) Panthers": [[1], "19:00"],
@@ -484,7 +495,8 @@ const TIMES = { W: {"1": "13:00", "2": "13:00", "3": "13:00", "4": "13:00", "5":
 const usualTime = (home, date) => { const s = SLOT[home]; return s && s[0].includes(new Date(date + "T12:00:00").getDay()) ? s[1] : ""; };
 for(const [k, d] of Object.entries(DIVS)) if(d.fix) d.fix = d.fix.map(([no, date, h, a, ref, venue, sets, sc]) => {
   const set = (TIMES[k] || {})[no], est = sets || k !== "W" ? "" : usualTime(d.names[h], date);
-  return { no, date, home: d.names[h], away: d.names[a], ref: d.names[ref] || "", venue, sets: sets || "", sc: sc || "", time: set || (sets ? "" : est), est: !set && !!est, noTime: !TIMES[k] };
+  const N = x => (d.names && d.names[x]) || x;
+  return { no, date, home: N(h), away: N(a), ref: (d.names && d.names[ref]) || "", venue, sets: sets || "", sc: sc || "", time: set || (sets ? "" : est), est: !set && !!est, noTime: !TIMES[k] };
 });
 /* ===================================================================== */
 const CAL_PLACE = { "NCA":"North Cambridge Academy, Arbury Road, Cambridge CB4 2JF", "Leys":"Leys Sports Complex, Trumpington Road, Cambridge CB2 7AD",
@@ -578,6 +590,16 @@ function renderDivs(){
 function renderTable(){
   const d = cur(), ft = focusTeam();
   $("tableTitle").textContent = d.name + " league table";
+  if(d.local){
+    const rows = [...d.table].sort((a, b) => b[7] - a[7] || (b[4] - b[5]) - (a[4] - a[5]));
+    const adj = rows.some(r => r[8]);
+    let h = '%%VBLT%%tr>%%VBLT%%th>%%VBLT%%/th>%%VBLT%%th class="l">Team%%VBLT%%/th>%%VBLT%%th>Pd%%VBLT%%/th>%%VBLT%%th>W%%VBLT%%/th>%%VBLT%%th>L%%VBLT%%/th>%%VBLT%%th>PF%%VBLT%%/th>%%VBLT%%th>PA%%VBLT%%/th>%%VBLT%%th>BP%%VBLT%%/th>' + (adj ? '%%VBLT%%th>Adj%%VBLT%%/th>' : '') + '%%VBLT%%th>Pts%%VBLT%%/th>%%VBLT%%/tr>';
+    rows.forEach((r, i) => { h += `%%VBLT%%tr class="${d.cvc.includes(r[0]) ? "cvc" : ""} ${r[0] === ft ? "sel" : ""}">%%VBLT%%td class="pos">${i + 1}%%VBLT%%/td>%%VBLT%%td class="l">${nm(r[0])}%%VBLT%%/td>${r.slice(1, 7).map(v => `%%VBLT%%td>${v}%%VBLT%%/td>`).join("")}${adj ? `%%VBLT%%td>${r[8] ? r[8].replace("-", "−") : ""}%%VBLT%%/td>` : ""}%%VBLT%%td class="pts">${r[7]}%%VBLT%%/td>%%VBLT%%/tr>`; });
+    $("table").innerHTML = h;
+    $("tableKey").innerHTML = "Pd played · W won · L lost · PF/PA points for/against · BP bonus points · Pts league points, as on the CVA page." + (adj ? " Adj is the figure the CVA table shows next to these teams without a label (it looks like a points deduction)." : "") + " Each Local game is one set; CVC teams in bold.";
+    return;
+  }
+  $("tableKey").innerHTML = "Pd played · W won · L lost · SF/SA sets for/against · PF/PA points for/against · Pts league points. CVC teams in bold; the team you pick is highlighted.";
   const rows = [...d.table].sort((a, b) => b[8] - a[8] || (b[4] - b[5]) - (a[4] - a[5]) || (b[6] - b[7]) - (a[6] - a[7]) || nm(a[0]).localeCompare(nm(b[0])));
   let h = '%%VBLT%%tr>%%VBLT%%th>%%VBLT%%/th>%%VBLT%%th class="l">Team%%VBLT%%/th>%%VBLT%%th>Pd%%VBLT%%/th>%%VBLT%%th>W%%VBLT%%/th>%%VBLT%%th>L%%VBLT%%/th>%%VBLT%%th>SF%%VBLT%%/th>%%VBLT%%th>SA%%VBLT%%/th>%%VBLT%%th>PF%%VBLT%%/th>%%VBLT%%th>PA%%VBLT%%/th>%%VBLT%%th>Pts%%VBLT%%/th>%%VBLT%%/tr>';
   rows.forEach((r, i) => { h += `%%VBLT%%tr class="${d.cvc.includes(r[0]) ? "cvc" : ""} ${r[0] === ft ? "sel" : ""}">%%VBLT%%td class="pos">${i + 1}%%VBLT%%/td>%%VBLT%%td class="l">${nm(r[0])}%%VBLT%%/td>${r.slice(1, 8).map(v => `%%VBLT%%td>${v}%%VBLT%%/td>`).join("")}%%VBLT%%td class="pts">${r[8]}%%VBLT%%/td>%%VBLT%%/tr>`; });
@@ -599,7 +621,7 @@ function renderTeams(){
     b.onclick = () => { team = k; render(); };
     bar.appendChild(b);
   });
-  $("refOpt").hidden = team === "all";
+  $("refOpt").hidden = team === "all" || !!cur().local;
 }
 function renderList(){
   const d = cur(), box = $("list"); box.innerHTML = ""; shownCal = []; $("calHelp").hidden = true;
@@ -618,7 +640,7 @@ function renderList(){
     let res;
     if(f.sets){
       const [hs, as] = f.sets.split("-").map(Number), won = isT && (f.home === team ? hs > as : as > hs);
-      res = `%%VBLT%%div class="res ${isT ? (won ? "w" : "lo") : ""}">${hs} – ${as}%%VBLT%%small>${f.sc}%%VBLT%%/small>%%VBLT%%/div>`;
+      res = `%%VBLT%%div class="res ${isT ? (won ? "w" : "lo") : ""}">${hs} – ${as}%%VBLT%%small>${f.sc || (d.local ? "one set" : "")}%%VBLT%%/small>%%VBLT%%/div>`;
     } else res = `%%VBLT%%div class="res" style="font-size:14px;font-family:Barlow,Arial,sans-serif;font-weight:600;color:var(--soft)">${f.date %%VBLT%% today ? "no result yet" : ""}%%VBLT%%/div>`;
     const chip = isT ? `%%VBLT%%span class="chip ${f.home === team ? "home" : "away"}">${f.home === team ? "HOME" : "AWAY"}%%VBLT%%/span>` : isRef ? '%%VBLT%%span class="chip ref">REF DUTY%%VBLT%%/span>' : "";
     const show = n => d.cvc.includes(n) ? "%%VBLT%%b>" + nm(n) + "%%VBLT%%/b>" : nm(n);
@@ -634,6 +656,8 @@ function renderList(){
 function render(){
   const d = cur();
   renderDivs();
+  $("checked").textContent = D(d.checked || CHECKED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  $("divNote").hidden = !d.note; $("divNote").innerHTML = d.note || "";
   $("liveLink").href = d.url;
   if(d.empty){
     $("next").hidden = true; $("tableCard").hidden = true;

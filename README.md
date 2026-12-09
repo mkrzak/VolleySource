@@ -19,7 +19,7 @@ One self-contained page (`index.html`) with ten sections:
 - **NVL Rules 26-27**: the Volleyball England National Competition Regulations 2026-27 in plain words, with the full PDF (`nvl-regulations-26-27.pdf`); plus NVL Referee Rules from the FIVB Refereeing Guidelines, with the 2026-27 changes marked NEW 26-27
 - **FIVB Rules 25-28**: the rules of the game (court, scoring, rotation, service and screening, attack, block, substitutions, Libero, conduct), faults, delays and misconduct, refereeing, and the referee hand signals, with the 2026-27 Volleyball England rule tests (8 substitutions, Libero, internal pass, push-catch-throw, receiving positions, less whistle, serving warm-up) marked NEW 26-27
 - **FIVB Referee Guidelines**: the FIVB Refereeing Guidelines & Instructions (2024 edition) in plain words, with a table of what has changed under the FIVB 2025-28 rules (CHANGED 2025) and the Volleyball England 2026-27 changes (NEW 26-27)
-- **CVA Fixtures**: 2026-27 women's and men's tables, fixtures and results from the [CVA website](https://www.cambsvolleyball.org.uk/), with buttons for each CVC team's games and ref duties, and club contacts, training times and venues
+- **CVA Fixtures**: 2026-27 women's, men's and Local (D1, D2) tables, fixtures and results from the [CVA website](https://www.cambsvolleyball.org.uk/), with buttons for each CVC team's games and ref duties, and club contacts, training times and venues
 - **NVL Fixtures**: 2026-27 tables, fixtures and results from [VolleyZone](https://competitions.volleyzone.co.uk/) for every NVL division with a CVC team (women D1 North, D2 Central, D3 Central; men D1 South, D3 Central), plus a National Cup & Shield tab for every CVC team
 - **About Me**
 
