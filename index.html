@@ -270,6 +270,11 @@
   .club .tr{font-size:13px;color:var(--soft)}
   .club .ct{font-size:13.5px;overflow-wrap:anywhere}
   .club .ct a{color:var(--blue);font-weight:600;text-decoration:none}
+  .sharebtn{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer}
+  .sharebtn:hover{background:var(--ink);color:#fff}
+  .sharemsg{font-size:13px;color:var(--soft);margin-left:6px}
+  .sharebox{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .sharebox input{font:inherit;font-size:13px;flex:1;min-width:200px;border:1px solid var(--line);border-radius:6px;padding:5px 8px}
 %%VBLT%%/style>
 %%VBLT%%/head>
 %%VBLT%%body>
@@ -280,6 +285,7 @@
   %%VBLT%%div class="card src">
     %%VBLT%%span>From the Cambridgeshire Volleyball Association website, checked %%VBLT%%b id="checked">%%VBLT%%/b>. Results and dates can change, so check the live page before a game.%%VBLT%%/span>
     %%VBLT%%a class="btn" id="liveLink" href="https://www.cambsvolleyball.org.uk/RCVALeagueW.php" target="_blank" rel="noopener">Live CVA page ↗%%VBLT%%/a>
+    %%VBLT%%span class="sharebox">%%VBLT%%button class="sharebtn" id="shareBtn" type="button" title="Copy a link to this tab">🔗 Share this tab%%VBLT%%/button>%%VBLT%%span class="sharemsg" id="shareMsg">%%VBLT%%/span>%%VBLT%%/span>
   %%VBLT%%/div>
 
   %%VBLT%%div class="divs" id="divs">%%VBLT%%/div>
@@ -663,11 +669,32 @@ function render(){
     $("next").hidden = true; $("tableCard").hidden = true;
     $("fixCard").hidden = false; $("teamsBar").innerHTML = ""; $("refOpt").hidden = true;
     $("calBtn").hidden = true; $("calHelp").hidden = true;
+    vbTell();
     $("list").innerHTML = `%%VBLT%%div class="nodata">The CVA hasn't published ${d.name} fixtures for 2026-27 yet. %%VBLT%%a class="lnk" href="${d.url}" target="_blank" rel="noopener">Check the live page ↗%%VBLT%%/a>%%VBLT%%/div>`;
     return;
   }
   $("tableCard").hidden = false;
   renderTable(); renderNext(); renderTeams(); renderList();
+  vbTell();
+}
+
+/* ---------- shareable link: the hub keeps #card/tab in its address, and opens the tab named in a link ---------- */
+function vbTell(){ try{ parent.postMessage({vbHub: window.name, sub: vbState()}, "*"); }catch(e){} }
+window.addEventListener("message", e => { const m = e.data; if(m && typeof m.vbSub === "string" && m.vbSub) vbApply(m.vbSub); });
+function vbLink(){ let u = ""; try{ u = parent.location.href.split("#")[0]; }catch(e){} if(!u || u === "about:srcdoc") u = "https://mkrzak.github.io/VolleySource/"; const s = vbState(); return u + "#" + window.name + (s ? "/" + s : ""); }
+$("shareBtn").onclick = async () => {
+  const url = vbLink(), msg = $("shareMsg");
+  try{ if(navigator.share && matchMedia("(pointer:coarse)").matches){ await navigator.share({ title: document.title, url }); return; } }catch(e){ if(e && e.name === "AbortError") return; }
+  try{ await navigator.clipboard.writeText(url); msg.textContent = "Link copied ✓"; setTimeout(() => { msg.textContent = ""; }, 2500); return; }catch(e){}
+  msg.innerHTML = ""; const i = document.createElement("input"); i.value = url; i.readOnly = true; msg.appendChild(i); i.select();
+};
+const slug = t => t.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function vbState(){ return div + (team !== "all" ? "/" + slug(team) : ""); }
+function vbApply(sub){
+  const [k, t] = sub.split("/"); if(!DIVS[k]) return;
+  div = k; team = "all";
+  if(t && DIVS[k].cvc){ const hit = DIVS[k].cvc.find(x => slug(x) === t); if(hit) team = hit; }
+  render();
 }
 $("showRef").onchange = renderList;
 $("calBtn").onclick = () => downloadIcs(shownCal.map(cvaEvent), "CVA " + cur().name + (team === "all" ? "" : " - " + nm(team)) + ".ics", "CVA " + cur().name + (team === "all" ? "" : " · " + nm(team)));
@@ -808,6 +835,11 @@ render();
   .cupc .outr{margin-top:8px;padding:8px 11px;border-radius:9px;background:#F5F6F8;font-size:13.5px;color:var(--soft)}
   .divs button.cupbtn{border-color:#b45309;color:#b45309}
   .divs button.cupbtn.on{background:#b45309;color:#fff}
+  .sharebtn{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;padding:7px 13px;cursor:pointer}
+  .sharebtn:hover{background:var(--ink);color:#fff}
+  .sharemsg{font-size:13px;color:var(--soft);margin-left:6px}
+  .sharebox{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .sharebox input{font:inherit;font-size:13px;flex:1;min-width:200px;border:1px solid var(--line);border-radius:6px;padding:5px 8px}
 %%VBLT%%/style>
 %%VBLT%%/head>
 %%VBLT%%body>
@@ -818,6 +850,7 @@ render();
   %%VBLT%%div class="card src">
     %%VBLT%%span>National Volleyball League, every division with a Cambridge Volleyball Club team, from Volleyball England&rsquo;s VolleyZone, checked %%VBLT%%b id="checked">%%VBLT%%/b>. Results go up on VolleyZone a few days after each game, so check the live page before a game.%%VBLT%%/span>
     %%VBLT%%a class="btn" id="liveLink" href="#" target="_blank" rel="noopener">Live VolleyZone page ↗%%VBLT%%/a>
+    %%VBLT%%span class="sharebox">%%VBLT%%button class="sharebtn" id="shareBtn" type="button" title="Copy a link to this tab">🔗 Share this tab%%VBLT%%/button>%%VBLT%%span class="sharemsg" id="shareMsg">%%VBLT%%/span>%%VBLT%%/span>
   %%VBLT%%/div>
 
   %%VBLT%%div class="divs" id="divs">%%VBLT%%/div>
@@ -995,6 +1028,7 @@ function render(){
   const cb = document.createElement("button"); cb.type = "button"; cb.className = "cupbtn" + (div === "CUP" ? " on" : "");
   cb.innerHTML = "🏆 Cup &amp; Shield%%VBLT%%small>all CVC teams%%VBLT%%/small>"; cb.onclick = () => { div = "CUP"; render(); };
   $("divs").appendChild(cb);
+  vbTell();
   if(div === "CUP"){ renderCup(); return; }
   ["tableSec", "fixSec"].forEach(id => $(id).hidden = false); $("cupSec").hidden = true;
   $("checked").textContent = D(CHECKED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -1046,6 +1080,19 @@ function render(){
   $("calBtn").hidden = !shownCal.length;
 }
 $("calBtn").onclick = () => downloadIcs(shownCal.map(nvlEvent), "NVL " + cur().name + (only ? " - " + cur().team : "") + ".ics", "NVL " + cur().name + (only ? " · " + cur().team : ""));
+
+/* ---------- shareable link: the hub keeps #card/tab in its address, and opens the tab named in a link ---------- */
+function vbTell(){ try{ parent.postMessage({vbHub: window.name, sub: vbState()}, "*"); }catch(e){} }
+window.addEventListener("message", e => { const m = e.data; if(m && typeof m.vbSub === "string" && m.vbSub) vbApply(m.vbSub); });
+function vbLink(){ let u = ""; try{ u = parent.location.href.split("#")[0]; }catch(e){} if(!u || u === "about:srcdoc") u = "https://mkrzak.github.io/VolleySource/"; const s = vbState(); return u + "#" + window.name + (s ? "/" + s : ""); }
+$("shareBtn").onclick = async () => {
+  const url = vbLink(), msg = $("shareMsg");
+  try{ if(navigator.share && matchMedia("(pointer:coarse)").matches){ await navigator.share({ title: document.title, url }); return; } }catch(e){ if(e && e.name === "AbortError") return; }
+  try{ await navigator.clipboard.writeText(url); msg.textContent = "Link copied ✓"; setTimeout(() => { msg.textContent = ""; }, 2500); return; }catch(e){}
+  msg.innerHTML = ""; const i = document.createElement("input"); i.value = url; i.readOnly = true; msg.appendChild(i); i.select();
+};
+function vbState(){ return div + (div !== "CUP" && only ? "/cvc" : ""); }
+function vbApply(sub){ const [k, t] = sub.split("/"); if(!DIVS[k] && k !== "CUP") return; div = k; only = k !== "CUP" && t === "cvc"; render(); }
 render();
 %%VBLT%%/script>
 %%VBLT%%script data-vb-hub>
@@ -8212,7 +8259,9 @@ if("ResizeObserver" in window)new ResizeObserver(s).observe(document.documentEle
   function decode(key) {
     return document.getElementById("src-" + key).textContent.split("%%VBLT%%").join("<");
   }
-  function show(key, scroll) {
+  var subs = {}, cur = null;
+  function setHash() { if (history.replaceState && cur) history.replaceState(null, "", "#" + cur + (subs[cur] ? "/" + subs[cur] : "")); }
+  function show(key, scroll, sub) {
     document.querySelectorAll(".hcard[data-key]").forEach(function (c) {
       c.setAttribute("aria-pressed", String(c.dataset.key === key));
     });
@@ -8222,12 +8271,13 @@ if("ResizeObserver" in window)new ResizeObserver(s).observe(document.documentEle
       f.title = document.querySelector('.hcard[data-key="' + key + '"] .htitle').textContent;
       f.setAttribute("allow", "autoplay");
       f.srcdoc = decode(key);
+      if (sub) { subs[key] = sub; f._want = sub; f.addEventListener("load", function () { f._wantT = Date.now(); try { f.contentWindow.postMessage({ vbSub: sub }, "*"); } catch (e) {} }, { once: true }); }
       stage.appendChild(f);
       frames[key] = f;
     }
     Object.keys(frames).forEach(function (k) { frames[k].hidden = k !== key; });
     try { localStorage.setItem("vb-hub-tab", key); } catch (e) {}
-    if (history.replaceState) history.replaceState(null, "", "#" + key);
+    cur = key; setHash();
     if (scroll) stage.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   document.querySelectorAll(".hcard[data-key]").forEach(function (c) {
@@ -8238,12 +8288,20 @@ if("ResizeObserver" in window)new ResizeObserver(s).observe(document.documentEle
     if (!d || !d.vbHub || !frames[d.vbHub]) return;
     var f = frames[d.vbHub];
     if (d.h) f.style.height = d.h + "px";
+    if (typeof d.sub === "string") { var want = f._want; if (want && d.sub !== want && Date.now() - (f._wantT || 0) < 2500) return; f._want = null; subs[d.vbHub] = d.sub; if (cur === d.vbHub) setHash(); }
     if (typeof d.scrollTo === "number") window.scrollTo({ top: f.getBoundingClientRect().top + window.scrollY + d.scrollTo - 10, behavior: "smooth" });
   });
-  var start = (location.hash || "").slice(1), saved = null;
+  var start = decodeURIComponent((location.hash || "").slice(1)), saved = null, startSub = "";
+  if (start.indexOf("/") > 0) { startSub = start.slice(start.indexOf("/") + 1); start = start.slice(0, start.indexOf("/")); }
   try { saved = localStorage.getItem("vb-hub-tab"); } catch (e) {}
-  if (!document.getElementById("src-" + start)) start = saved && document.getElementById("src-" + saved) ? saved : "warmup";
-  show(start, false);
+  if (!document.getElementById("src-" + start)) { start = saved && document.getElementById("src-" + saved) ? saved : "warmup"; startSub = ""; }
+  show(start, !!startSub, startSub);
+  window.addEventListener("hashchange", function () {
+    var h = decodeURIComponent(location.hash.slice(1)), k = h.split("/")[0], sb = h.slice(k.length + 1);
+    if (!document.getElementById("src-" + k)) return;
+    if (frames[k] && sb) { frames[k]._want = sb; frames[k]._wantT = Date.now(); try { frames[k].contentWindow.postMessage({ vbSub: sb }, "*"); } catch (e) {} }
+    show(k, true, sb);
+  });
   try { document.getElementById("cyear").textContent = new Date().getFullYear(); } catch (e) {}
 })();
 </script>
